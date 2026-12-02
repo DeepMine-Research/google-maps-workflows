@@ -1,0 +1,11 @@
+{
+  "searchStringsArray": [
+    "coffee shop"
+  ],
+  "locationQuery": "Boise, Idaho, USA",
+  "maxCrawledPlacesPerSearch": 25,
+  "scrapeContacts": true,
+  "maxImages": 0,
+  "maximumLeadsEnrichmentRecords": 0,
+  "verifyLeadsEnrichmentEmails": false
+}

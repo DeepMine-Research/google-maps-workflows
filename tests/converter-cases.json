@@ -1,0 +1,273 @@
+{
+  "supported": {
+    "places": [
+      {
+        "input": {
+          "searchStringsArray": [
+            "pet store"
+          ],
+          "locationQuery": "Portland, OR",
+          "maxCrawledPlacesPerSearch": 15,
+          "language": "en",
+          "categoryFilterWords": [
+            "pet store"
+          ],
+          "searchMatching": "only_includes",
+          "placeMinimumStars": "four",
+          "website": "withWebsite",
+          "skipClosedPlaces": true,
+          "scrapeContacts": true,
+          "maxReviews": 1,
+          "reviewsStartDate": "2026-11-01",
+          "reviewsSort": "newest",
+          "reviewsFilterString": "food",
+          "reviewsOrigin": "google",
+          "scrapeReviewsPersonalData": false,
+          "maxImages": 1,
+          "countryCode": "us",
+          "city": "Portland",
+          "state": "Oregon",
+          "county": "Multnomah",
+          "postalCode": "97201",
+          "scrapePlaceDetailPage": false,
+          "maximumLeadsEnrichmentRecords": 0,
+          "leadsEnrichmentDepartments": [],
+          "scrapeSocialMediaProfiles": {
+            "instagrams": false
+          }
+        },
+        "output": {
+          "searchStringsArray": [
+            "pet store"
+          ],
+          "locationQuery": "Portland, OR",
+          "maxCrawledPlacesPerSearch": 15,
+          "language": "en",
+          "categoryFilterWords": [
+            "pet store"
+          ],
+          "searchMatching": "only_includes",
+          "placeMinimumStars": "four",
+          "website": "withWebsite",
+          "skipClosedPlaces": true,
+          "scrapeContacts": true,
+          "maxReviews": 1,
+          "reviewsStartDate": "2026-11-01",
+          "reviewsSort": "newest",
+          "reviewsFilterString": "food",
+          "reviewsOrigin": "google",
+          "scrapeReviewsPersonalData": false,
+          "maxImages": 1,
+          "countryCode": "us",
+          "city": "Portland",
+          "state": "Oregon",
+          "county": "Multnomah",
+          "postalCode": "97201"
+        }
+      },
+      {
+        "input": {
+          "startUrls": [
+            {
+              "url": "https://www.google.com/maps?cid=3545816279418932458"
+            }
+          ],
+          "searchStringsArray": [
+            "place_id:ChIJdzf8kEZZwokRXtSOY0-Kwaw"
+          ],
+          "placeIds": [
+            "ChIJdzf8kEZZwokRXtSOY0-Kwaw"
+          ]
+        },
+        "output": {
+          "startUrls": [
+            {
+              "url": "https://www.google.com/maps?cid=3545816279418932458"
+            }
+          ],
+          "placeIds": [
+            "ChIJdzf8kEZZwokRXtSOY0-Kwaw"
+          ],
+          "scrapeContacts": false,
+          "maxImages": 0
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "input": {
+          "startUrls": [
+            {
+              "url": "https://www.google.com/maps?cid=3545816279418932458"
+            }
+          ],
+          "placeIds": [
+            "ChIJdzf8kEZZwokRXtSOY0-Kwaw"
+          ],
+          "maxReviews": 10,
+          "reviewsSort": "mostRelevant",
+          "reviewsStartDate": "2026-11-01",
+          "reviewsFilterString": "great",
+          "language": "en",
+          "reviewsOrigin": "google",
+          "personalData": false
+        },
+        "output": {
+          "startUrls": [
+            {
+              "url": "https://www.google.com/maps?cid=3545816279418932458"
+            }
+          ],
+          "placeIds": [
+            "ChIJdzf8kEZZwokRXtSOY0-Kwaw"
+          ],
+          "maxReviews": 10,
+          "reviewsSort": "mostRelevant",
+          "reviewsStartDate": "2026-11-01",
+          "reviewsFilterString": "great",
+          "language": "en",
+          "reviewsOrigin": "google",
+          "personalData": false
+        }
+      },
+      {
+        "input": {
+          "startUrls": [
+            {
+              "url": "https://www.google.com/maps?cid=3545816279418932458"
+            }
+          ]
+        },
+        "output": {
+          "startUrls": [
+            {
+              "url": "https://www.google.com/maps?cid=3545816279418932458"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "unsupported": [
+    {
+      "profile": "places",
+      "input": {
+        "searchStringsArray": [
+          "coffee shop"
+        ],
+        "verifyLeadsEnrichmentEmails": true
+      },
+      "error": "verifyLeadsEnrichmentEmails"
+    },
+    {
+      "profile": "places",
+      "input": {
+        "searchStringsArray": [
+          "coffee shop"
+        ],
+        "scrapeSocialMediaProfiles": {
+          "instagrams": true
+        }
+      },
+      "error": "scrapeSocialMediaProfiles"
+    },
+    {
+      "profile": "places",
+      "input": {
+        "searchStringsArray": [
+          "coffee shop"
+        ],
+        "maximumLeadsEnrichmentRecords": 4
+      },
+      "error": "maximumLeadsEnrichmentRecords"
+    },
+    {
+      "profile": "places",
+      "input": {
+        "searchStringsArray": [
+          "coffee shop"
+        ],
+        "customGeolocation": {
+          "type": "Point",
+          "coordinates": [
+            0,
+            0
+          ]
+        }
+      },
+      "error": "customGeolocation"
+    },
+    {
+      "profile": "places",
+      "input": {
+        "searchStringsArray": [
+          "coffee shop"
+        ],
+        "maxCrawledPlacesPerSearch": true
+      },
+      "error": "maxCrawledPlacesPerSearch"
+    },
+    {
+      "profile": "places",
+      "input": {
+        "searchStringsArray": [
+          "coffee shop"
+        ],
+        "startUrls": [
+          {
+            "url": "https://www.google.com/maps?cid=3545816279418932458"
+          }
+        ]
+      },
+      "error": "Split keyword searches"
+    },
+    {
+      "profile": "places",
+      "input": {
+        "categoryFilterWords": [
+          "coffee shop"
+        ]
+      },
+      "error": "Supply at least one"
+    },
+    {
+      "profile": "reviews",
+      "input": {
+        "maxReviews": 0,
+        "startUrls": [
+          {
+            "url": "https://www.google.com/maps?cid=3545816279418932458"
+          }
+        ]
+      },
+      "error": "maxReviews"
+    },
+    {
+      "profile": "reviews",
+      "input": {
+        "maxReviews": 5,
+        "startUrls": [
+          {
+            "url": "https://www.google.com/maps?cid=3545816279418932458",
+            "userData": {
+              "anything": "unexpected"
+            }
+          }
+        ]
+      },
+      "error": "startUrls"
+    },
+    {
+      "profile": "reviews",
+      "input": {
+        "startUrls": [
+          {
+            "url": "https://www.google.com/maps?cid=3545816279418932458"
+          }
+        ],
+        "reviewsSort": "maybe"
+      },
+      "error": "reviewsSort"
+    }
+  ]
+}

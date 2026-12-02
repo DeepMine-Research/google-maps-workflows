@@ -1,0 +1,41 @@
+{
+  "places": {
+    "target": "google-maps-scraper",
+    "copy": [
+      "searchStringsArray", "locationQuery", "maxCrawledPlacesPerSearch",
+      "language", "categoryFilterWords", "searchMatching", "placeMinimumStars",
+      "website", "skipClosedPlaces", "scrapeContacts", "maxReviews",
+      "reviewsStartDate", "reviewsSort", "reviewsFilterString", "reviewsOrigin",
+      "scrapeReviewsPersonalData", "maxImages", "countryCode", "city", "state",
+      "county", "postalCode", "startUrls", "placeIds"
+    ],
+    "defaults": { "scrapeContacts": false, "maxImages": 0 },
+    "inactive": {
+      "scrapePlaceDetailPage": false,
+      "scrapeTableReservationProvider": false,
+      "scrapeOrderOnline": false,
+      "includeWebResults": false,
+      "scrapeDirectories": false,
+      "maxQuestions": 0,
+      "scrapeSocialMediaProfiles": {
+        "facebooks": false, "instagrams": false, "youtubes": false, "tiktoks": false, "twitters": false
+      },
+      "maximumLeadsEnrichmentRecords": 0,
+      "leadsEnrichmentDepartments": [],
+      "verifyLeadsEnrichmentEmails": false,
+      "scrapeImageAuthors": false,
+      "enableCompetitorAnalysis": false,
+      "maxCompetitorsToAnalyze": 30,
+      "allPlacesNoSearchAction": ""
+    }
+  },
+  "reviews": {
+    "target": "google-reviews-scraper",
+    "copy": [
+      "startUrls", "placeIds", "maxReviews", "reviewsSort", "reviewsStartDate",
+      "reviewsFilterString", "language", "reviewsOrigin", "personalData"
+    ],
+    "defaults": {},
+    "inactive": {}
+  }
+}

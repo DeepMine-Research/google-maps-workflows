@@ -1,0 +1,12 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.google.com/maps?cid=3545816279418932458"
+    }
+  ],
+  "maxReviews": 50,
+  "reviewsSort": "newest",
+  "reviewsStartDate": "2026-11-01",
+  "reviewsOrigin": "google",
+  "personalData": false
+}

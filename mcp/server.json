@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "google-maps-workflows": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,call-actor,get-dataset-items,deepmine/google-maps-scraper,deepmine/google-maps-extractor,deepmine/google-maps-business-leads,deepmine/google-maps-email-extractor,deepmine/google-maps-no-website-leads,deepmine/google-maps-place-details-scraper,deepmine/google-maps-instagram-leads,deepmine/google-maps-photos-scraper,deepmine/google-reviews-scraper,deepmine/google-maps-reviews-scraper,deepmine/google-maps-reviews-by-keyword,deepmine/google-maps-negative-reviews"
+    }
+  }
+}
