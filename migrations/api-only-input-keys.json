@@ -1,0 +1,9 @@
+{
+  "google-maps-scraper": {
+    "locations": {"type": "array"},
+    "verifyEmails": {"type": "boolean"},
+    "onlyWithEmail": {"type": "boolean"},
+    "onlyWithPhone": {"type": "boolean"},
+    "onlyWithWebsite": {"type": "boolean"}
+  }
+}

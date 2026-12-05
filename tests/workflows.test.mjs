@@ -68,7 +68,7 @@ test('rejects bad types, filters with no mapping, and ambiguous inputs', () => {
   for (const { profile, input, error } of unsupported) {
     assert.throws(() => convert(profile, input), new RegExp(error));
   }
-  assert.throws(() => convert('toString', {}), /Select places or reviews/);
+  assert.throws(() => convert('toString', {}), /Select places, reviews, scraperlink, or kaix/);
   assert.throws(() => convert('places', JSON.parse('{"__proto__":0}')), /No automatic mapping/);
 });
 

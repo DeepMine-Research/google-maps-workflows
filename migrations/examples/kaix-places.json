@@ -1,0 +1,12 @@
+{
+  "query": "dentist",
+  "location": "Boise, Idaho, USA",
+  "maxResults": 50,
+  "minRating": 4,
+  "websiteFilter": "withWebsite",
+  "titleMatch": "all",
+  "includeContacts": true,
+  "includePhotos": false,
+  "skipClosedPlaces": true,
+  "language": "en"
+}

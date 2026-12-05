@@ -1,10 +1,10 @@
 # Google Maps Workflows
 
-Find local businesses, export company contacts to a spreadsheet or CRM, and monitor low-star reviews. This MIT-licensed kit includes Apify quickstarts in Python and Node.js, n8n imports, and an offline Compass migration kit.
+Find local businesses, build B2B lead lists with checked emails, track competitors and popular times, and monitor reviews and owner replies. This MIT-licensed kit includes switch guides from other Google Maps Actors, Apify quickstarts in Python and Node.js, n8n imports, MCP configs for AI agents, and offline input converters.
 
 - [Choose an Actor](#choose-an-actor)
+- [Switch from another Google Maps Actor](#switch-from-another-google-maps-actor)
 - [Run a small query](#run-a-small-query)
-- [Migrate from Compass](migrations/)
 - [Import an n8n workflow](#import-an-n8n-workflow)
 - [Connect an AI assistant with MCP](#connect-an-ai-assistant-with-mcp)
 - [Keep review citations in LangChain](#keep-review-citations-in-langchain)
@@ -22,13 +22,27 @@ Find local businesses, export company contacts to a spreadsheet or CRM, and moni
 | [Google Maps Instagram Leads](https://apify.com/deepmine/google-maps-instagram-leads/input-schema) | Find businesses with an Instagram profile | `searchStringsArray`, `locationQuery`, `onlyWithInstagram` |
 | [Google Maps Photos Scraper](https://apify.com/deepmine/google-maps-photos-scraper/input-schema) | Export place photos and videos | `startUrls`, `maxPhotosPerPlace`, `photoCategories` |
 | [Google Reviews Scraper](https://apify.com/deepmine/google-reviews-scraper/input-schema) | Read Google reviews by publication date | `startUrls`, `reviewsStartDate`, `reviewsSort`, `personalData` |
-| [Google Maps Reviews Scraper](https://apify.com/deepmine/google-maps-reviews-scraper/input-schema) | Read reviews with date filters based on posting or editing | `startUrls`, `reviewsStartDate`, `reviewsEndDate` |
+| [Google Maps Reviews Scraper](https://apify.com/deepmine/google-maps-reviews-scraper/input-schema) | Read reviews and owner replies with reply dates; date filters count posting or editing | `startUrls`, `reviewsStartDate`, `reviewsEndDate` |
 | [Google Maps Reviews by Keyword](https://apify.com/deepmine/google-maps-reviews-by-keyword/input-schema) | Search reviews for a specific phrase or topic | `keywords`, `keywordsWholeWords`, `maxReviewsScanned` |
 | [Google Maps Negative Reviews](https://apify.com/deepmine/google-maps-negative-reviews/input-schema) | Read reviews within a rating range | `reviewsMinStars`, `reviewsMaxStars`, `reviewsStartDate` |
 
 Google Maps Scraper includes website contacts in its per-place price. Google Maps Email Extractor includes syntax and mail-server checks when you enable them. See the [Places pricing comparison](migrations/from-compass-places.md#price-per-1000-places) and [Reviews pricing comparison](migrations/from-compass-reviews.md#price-per-1000-review-rows).
 
 The [Google Maps](https://apify.com/deepmine/google-maps/input-schema), [Google Maps Crawler](https://apify.com/deepmine/google-maps-crawler/input-schema), [Google Places API](https://apify.com/deepmine/google-places-api/input-schema), [Maps Scraper](https://apify.com/deepmine/maps-scraper/input-schema), and [Contact Details Scraper](https://apify.com/deepmine/google-maps-contact-details-scraper/input-schema) listings also use the general Maps input fields. Check the pricing of the listing you call.
+
+## Switch from another Google Maps Actor
+
+Each guide shows the Actor ID change in Python, Node.js, cURL, and n8n, the input fields that carry over, and published prices checked December 4, 2026.
+
+| Switching from | Guide |
+| --- | --- |
+| `compass/crawler-google-places` | [Change one line; contacts, filters, and reviews included](migrations/switch-from-compass-crawler-google-places.md) |
+| `compass/Google-Maps-Reviews-Scraper` | [Change one line; owner reply dates, 12x to 15x lower cost](migrations/switch-from-compass-google-maps-reviews-scraper.md) |
+| `lukaskrivka/google-maps-with-contact-details` | [Change one line; contacts included](migrations/switch-from-lukaskrivka-google-maps-with-contact-details.md) |
+| `scraperlink/google-maps-scraper` | [Change the Actor ID and convert the input; popular times and reviews included](migrations/switch-from-scraperlink-google-maps-scraper.md) |
+| `kaix/google-maps-places-scraper` | [Change the Actor ID and convert the input; reviews in the same row](migrations/switch-from-kaix-google-maps-places-scraper.md) |
+
+The [migration index](migrations/README.md) lists the offline converters for saved inputs.
 
 ## Run a small query
 
@@ -50,10 +64,65 @@ Both quickstarts accept `places` or `reviews`. Edit [places-input.json](examples
 
 ## Import an n8n workflow
 
-1. Choose **Import from File** in a recent n8n release and select a template below. Both are inactive on import.
-2. Create an n8n **Bearer Auth** credential for Apify and select it on **Start Actor**, **Get Run Status**, and **Read Dataset**. Edit the sample input in **Start Actor**. Each run caps Actor event charges at $0.10 and reads at most 100 rows.
+1. Choose **Import from File** in a recent n8n release and select a template below. Every template is inactive on import.
+2. Create an n8n **Bearer Auth** credential for Apify and select it on **Start Actor**, **Get Run Status**, and **Read Dataset**. Edit the sample input in **Start Actor**. Each run caps Actor event charges at $0.10.
 3. Configure the destination. Use a test sheet, webhook, or Slack channel for the first execution. A manual test can start a billable Actor run and write to enabled destinations.
 4. Activate when ready. Schedules use UTC.
+
+| Workflow | Actor | Schedule | Destination |
+| --- | --- | --- | --- |
+| [B2B lead pipeline](n8n/google-maps-b2b-lead-pipeline.json) | Google Maps Email Extractor | Mondays 09:00 | Google Sheets, then HubSpot (optional) |
+| [Review and owner reply monitor](n8n/google-maps-review-reply-monitor.json) | Google Maps Reviews Scraper | Every 3 hours | Slack, with an optional email copy |
+| [Competitor and popular times tracker](n8n/google-maps-competitor-popular-times.json) | Google Maps Scraper | Mondays 07:00 | Google Sheets and a Slack digest |
+| [No-website lead finder](n8n/google-maps-no-website-leads.json) | Google Maps Scraper | Mondays 08:00 | Google Sheets |
+| [Local leads to Sheets and CRM](n8n/google-maps-local-leads-sheets-crm.json) | Google Maps Email Extractor | Daily 09:00 | Google Sheets, then a webhook (optional) |
+| [Low-star review alerts](n8n/google-reviews-reputation-alerts-slack.json) | Google Reviews Scraper | Every 15 minutes | Slack |
+
+The Google Sheets nodes update rows by the first column below and write values as raw text. Create the named tab and paste the tab-separated headers into cell A1; a missing column stops the node instead of dropping data.
+
+### B2B lead pipeline
+
+Searches a business type in an area, reads each website, and keeps places with at least one email that was found on the website and passed the syntax and mail-server check. It prefers an address on the business's own domain. Edit `searchStringsArray`, `locationQuery`, and `maxCrawledPlacesPerSearch` in **Start Actor**.
+
+Select a Google Sheets credential and spreadsheet ID in **Upsert Leads in Google Sheets**, on a tab named `B2B Leads`:
+
+```text
+place_id	business_name	category	email	email_check	other_emails	phone	website	rating	reviews	address	city	state	postal_code	country	linkedin	facebook	instagram	unclaimed_profile	search	maps_url
+```
+
+To create or update HubSpot contacts, create a HubSpot private app with the `crm.objects.contacts.write` scope, store its token in a second n8n **Bearer Auth** credential, select it on **Upsert Contacts in HubSpot**, and enable that node. It sends up to 100 contacts per run to HubSpot's batch upsert and matches existing contacts by email, so weekly runs update instead of duplicating. A passing check means the address is well formed and its domain accepts mail; it does not prove that a person reads the mailbox.
+
+### Review and owner reply monitor
+
+Reads the newest reviews of your locations from the past 14 days and posts one Slack message when something changed:
+
+- a new review of 2 stars or lower, with whether the owner has replied,
+- a low-star review still without an owner reply 48 hours after it was posted,
+- an owner reply to a review it alerted on, with the hours from review to reply when Google provides `responseFromOwnerDate`.
+
+Set your Google Maps links in **Start Actor**. Select a Slack OAuth2 credential and channel ID in **Send Review Alerts to Slack**. To also email the digest, select an SMTP credential, set the addresses in **Email a Copy**, and enable it. Change `MAX_STARS` and `REPLY_HOURS` at the top of **Track Reviews and Owner Replies**. The workflow remembers what it reported for 30 days, but only after Slack confirms the post in an active workflow; manual tests don't save that history. Run one execution at a time.
+
+### Competitor and popular times tracker
+
+Takes a weekly snapshot of the top places for a search in each of your markets: rank, rating, review count, the busiest hour of the week from Google's popular times, live busyness, and open or closed status. From the second run on, it adds the reviews gained and the rating change since the last snapshot. Edit `searchStringsArray` and `locations` in **Start Actor**; each search term runs in each location.
+
+Select a Google Sheets credential and spreadsheet ID in **Upsert Snapshot in Google Sheets**, on a tab named `Competitors`, and a Slack channel in **Send Snapshot to Slack**:
+
+```text
+snapshot_key	snapshot_date	market	rank	place_id	business_name	category	rating	rating_change	reviews	new_reviews	price_level	busiest_day	busiest_hour	busiest_percent	live_busyness	live_text	status	maps_url
+```
+
+Busiest hours are in each place's local time. Live busyness is empty when Google shows no live data.
+
+### No-website lead finder
+
+Finds businesses with no website listed on Google Maps, keeps those with a phone number, and ranks them for outreach by web design and local SEO agencies. A lead scores higher with 10 or more reviews, a rating of 4 or more, an unclaimed Google profile, or fewer than 10 photos, and the `pitch` column says which apply. Each place is delivered once every 60 days. Edit the trades and area in **Start Actor**.
+
+Select a Google Sheets credential and spreadsheet ID in **Upsert Leads in Google Sheets**, on a tab named `No Website`:
+
+```text
+place_id	business_name	category	phone	rating	reviews	photos	unclaimed_profile	pitch	lead_score	address	city	state	search	maps_url	found_on
+```
 
 ### Local leads to Google Sheets and HubSpot or Clay
 
@@ -75,9 +144,9 @@ Every 15 minutes the workflow looks back 24 hours and sends one linked digest if
 
 ## Connect an AI assistant with MCP
 
-Merge the server entry from [mcp/server.json](mcp/server.json) into a client that supports remote HTTP MCP and Apify OAuth. For Claude Code, put the entry in `.mcp.json` and connect it with `/mcp`. For an OAuth client that accepts a URL directly, use the same URL.
+Start with the [four-tool MCP guide](mcp/README.md): ready-to-copy configs for Claude Desktop, Cursor, and Claude Code with places, reviews, emails, and photos, agent rules, empty-result handling, and [prompt examples](mcp/agent-prompts.md).
 
-Fetch the Actor schema before calling it. Ask your assistant to cap spend and rows, and keep `reviewUrl` for citations. For example: “List up to 10 recent reviews for this Google Maps URL. Leave out reviewer profile fields, and cite a review URL for each theme you mention.”
+For every specialist Actor in one server, merge the entry from [mcp/server.json](mcp/server.json) into a client that supports remote HTTP MCP and Apify OAuth. For Claude Code, put the entry in `.mcp.json` and connect it with `/mcp`. A long tool list makes it harder for an agent to pick the right Actor, so prefer the four-tool config unless you need a specialist.
 
 The [Claude skill](.claude/skills/preternix-google-maps/SKILL.md) gives the assistant a routing guide for this suite. Copy the skill folder into your project's `.claude/skills/` if you use it outside this repository.
 
@@ -100,6 +169,6 @@ node --test tests/*.test.mjs
 node scripts/build-workflows.mjs --check
 ```
 
-These checks run without credentials and never start an Actor. They validate the examples and converter outputs against the checked-in schema contracts. Set `MAPS_SNAPSHOT_SCHEMA`, `REVIEWS_SNAPSHOT_SCHEMA`, and `EMAIL_SNAPSHOT_SCHEMA` to paths to current Actor input schema files to compare the contracts directly.
+These checks run without credentials and never start an Actor. They validate the examples, switch guides, MCP prompts, and converter outputs against the checked-in schema contracts, run each n8n template's code on sample rows with every field the Actors write, check that templates read only fields the Actors write, and check every Markdown link. Set `MAPS_SNAPSHOT_SCHEMA`, `REVIEWS_SNAPSHOT_SCHEMA`, and `EMAIL_SNAPSHOT_SCHEMA` to paths to current Actor input schema files to compare the contracts directly.
 
 Code in this repository is [MIT licensed](LICENSE). Review your source and destination terms before collecting or using business contact or review data.

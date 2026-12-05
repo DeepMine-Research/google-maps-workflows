@@ -1,0 +1,12 @@
+{
+  "query": ["coffee shop"],
+  "location": "Austin, Texas, USA",
+  "num": 50,
+  "gl": "us",
+  "hl": "en",
+  "popularTimes": true,
+  "reviews": true,
+  "maxReviews": 5,
+  "reviewsSort": "newest",
+  "skipClosedPlaces": true
+}

@@ -37,5 +37,13 @@
     ],
     "defaults": {},
     "inactive": {}
+  },
+  "scraperlink": {
+    "target": "google-maps-scraper",
+    "source": "scraperlink/google-maps-scraper"
+  },
+  "kaix": {
+    "target": "google-maps-scraper",
+    "source": "kaix/google-maps-places-scraper"
   }
 }

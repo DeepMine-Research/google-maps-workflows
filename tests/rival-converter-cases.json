@@ -1,0 +1,524 @@
+{
+ "supported": [
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "pizza",
+     "pasta"
+    ],
+    "locations": [
+     "Austin, TX",
+     "Dallas, TX",
+     "Austin, TX"
+    ],
+    "num": 10,
+    "languages": [
+     "es"
+    ],
+    "gl": "MX",
+    "includeImages": true,
+    "reviews": true,
+    "reviewsSort": "lowest_rating"
+   },
+   "output": {
+    "searchStringsArray": [
+     "pizza",
+     "pasta"
+    ],
+    "locations": [
+     "Austin, TX",
+     "Dallas, TX"
+    ],
+    "maxCrawledPlacesPerSearch": 10,
+    "countryCode": "mx",
+    "language": "es",
+    "scrapeContacts": false,
+    "maxImages": 20,
+    "maxReviews": 10,
+    "reviewsSort": "lowestRanking"
+   },
+   "notes": [
+    "Each search term runs in each location; locations is read from API input."
+   ]
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": "bakery",
+    "location": "Boise, ID",
+    "latitude": 43.6,
+    "longitude": -116.2,
+    "radiusKm": 3,
+    "num": null,
+    "fields": "title,phone",
+    "placeDetails": true,
+    "gridSpacingKm": 1,
+    "searchWorkers": 8,
+    "geoStrictMatch": true,
+    "keepUnverifiedLocations": true,
+    "includeImageAuthors": false,
+    "skipPlacesNotMatchingSearch": false,
+    "boundingBox": null,
+    "polygon": [],
+    "resumeState": null,
+    "customGeolocation": null,
+    "hl": "en",
+    "languages": [
+     "en",
+     "fr"
+    ]
+   },
+   "output": {
+    "searchStringsArray": [
+     "bakery"
+    ],
+    "locationQuery": "Boise, ID",
+    "maxCrawledPlacesPerSearch": 200,
+    "language": "en",
+    "scrapeContacts": false,
+    "maxImages": 0,
+    "maxReviews": 0,
+    "customGeolocation": {
+     "type": "Point",
+     "coordinates": [
+      -116.2,
+      43.6
+     ],
+     "radiusKm": 3
+    }
+   },
+   "notes": [
+    "placeDetails is included in every place row.",
+    "fields is not needed: every row has all output fields."
+   ]
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "startUrls": [
+     "https://www.google.com/maps?cid=3545816279418932458",
+     {
+      "url": "https://www.google.com/maps?cid=3545816279418932458"
+     }
+    ],
+    "placeIds": [
+     "ChIJN1t_tDeuEmsRUsoyG83frY4"
+    ],
+    "location": "Ignored City",
+    "reviews": false,
+    "maxReviews": 50
+   },
+   "output": {
+    "placeIds": [
+     "ChIJN1t_tDeuEmsRUsoyG83frY4"
+    ],
+    "startUrls": [
+     {
+      "url": "https://www.google.com/maps?cid=3545816279418932458"
+     }
+    ],
+    "scrapeContacts": false,
+    "maxImages": 0,
+    "maxReviews": 0
+   },
+   "notes": []
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "searchTerms": [
+     "gym",
+     "yoga studio"
+    ],
+    "query": "gym",
+    "location": "Denver, CO",
+    "maxResults": 5,
+    "minRating": "3.5",
+    "titleMatch": "exact",
+    "websiteFilter": "withoutWebsite",
+    "categoryFilters": [
+     "Gym"
+    ],
+    "country": "US",
+    "city": "Denver",
+    "state": "Colorado",
+    "postalCode": "80202",
+    "county": "Denver",
+    "includePhotos": true,
+    "maxPhotos": 500,
+    "includeRichFields": true,
+    "searchType": "area",
+    "radius": 20,
+    "radiusUnit": "km",
+    "maxResultsPerCompany": 1,
+    "openNow": null,
+    "priceLevels": [],
+    "companies": [],
+    "includePlacesInside": false,
+    "includeWebResults": false,
+    "proxyConfiguration": {
+     "useApifyProxy": true
+    }
+   },
+   "output": {
+    "searchStringsArray": [
+     "gym",
+     "yoga studio"
+    ],
+    "locationQuery": "Denver, CO",
+    "maxCrawledPlacesPerSearch": 5,
+    "placeMinimumStars": "threeAndHalf",
+    "website": "withoutWebsite",
+    "searchMatching": "only_exact",
+    "categoryFilterWords": [
+     "Gym"
+    ],
+    "countryCode": "us",
+    "state": "Colorado",
+    "county": "Denver",
+    "city": "Denver",
+    "postalCode": "80202",
+    "maxImages": 100,
+    "scrapeContacts": false,
+    "proxyConfiguration": {
+     "useApifyProxy": true
+    }
+   },
+   "notes": [
+    "maxImages is 100 at most; 500 becomes 100.",
+    "includeRichFields is included in every place row."
+   ]
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "placeIds": [
+     "ChIJN1t_tDeuEmsRUsoyG83frY4"
+    ],
+    "includeContacts": true,
+    "latitude": 40.7,
+    "longitude": -74.0,
+    "radius": 2,
+    "radiusUnit": "mi"
+   },
+   "output": {
+    "maxImages": 0,
+    "scrapeContacts": true,
+    "placeIds": [
+     "ChIJN1t_tDeuEmsRUsoyG83frY4"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "florist",
+    "latitude": 40.7,
+    "longitude": -74.0,
+    "radius": 2,
+    "radiusUnit": "mi",
+    "searchType": "nearby"
+   },
+   "output": {
+    "searchStringsArray": [
+     "florist"
+    ],
+    "maxCrawledPlacesPerSearch": 20,
+    "maxImages": 0,
+    "scrapeContacts": false,
+    "customGeolocation": {
+     "type": "Point",
+     "coordinates": [
+      -74.0,
+      40.7
+     ],
+     "radiusKm": 3.219
+    }
+   },
+   "notes": []
+  }
+ ],
+ "unsupported": [
+  {
+   "profile": "scraperlink",
+   "input": {
+    "location": "Austin, TX"
+   },
+   "error": "Supply at least one"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "startUrls": [
+     {
+      "url": "https://www.google.com/maps?cid=3545816279418932458"
+     }
+    ]
+   },
+   "error": "Split keyword searches"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "polygon": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "error": "polygon"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "boundingBox": {
+     "north": 1
+    }
+   },
+   "error": "boundingBox"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "geoStrictMatch": false
+   },
+   "error": "geoStrictMatch"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "includeImageAuthors": true
+   },
+   "error": "includeImageAuthors"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "skipPlacesNotMatchingSearch": true
+   },
+   "error": "skipPlacesNotMatchingSearch"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "customGeolocation": {
+     "type": "Point",
+     "coordinates": [
+      0,
+      0
+     ]
+    }
+   },
+   "error": "customGeolocation"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "num": 0
+   },
+   "error": "num must be"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "gl": "United States"
+   },
+   "error": "two-letter"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "languages": [
+     "en",
+     "fr"
+    ]
+   },
+   "error": "one input per language"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "latitude": 1
+   },
+   "error": "latitude and longitude"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "reviews": true,
+    "reviewsSort": "best"
+   },
+   "error": "reviewsSort"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "startUrls": [
+     "http://insecure.example"
+    ]
+   },
+   "error": "startUrls"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
+    "unknownKey": 1
+   },
+   "error": "unknownKey"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "minRating": 4.2
+   },
+   "error": "minRating maps only"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "companies": [
+     {
+      "name": "Acme"
+     }
+    ]
+   },
+   "error": "companies"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "openNow": true
+   },
+   "error": "openNow"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "priceLevels": [
+     "$"
+    ]
+   },
+   "error": "priceLevels"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "includePlacesInside": true
+   },
+   "error": "includePlacesInside"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "includeWebResults": true
+   },
+   "error": "includeWebResults"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "websiteFilter": "some"
+   },
+   "error": "websiteFilter"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "radiusUnit": "ft",
+    "latitude": 1,
+    "longitude": 2
+   },
+   "error": "radiusUnit"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "maxResults": 0
+   },
+   "error": "maxResults must be"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "includeContacts": "yes"
+   },
+   "error": "includeContacts"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "x",
+    "placeIds": [
+     "ChIJN1t_tDeuEmsRUsoyG83frY4"
+    ]
+   },
+   "error": "Split keyword searches"
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "location": "Denver"
+   },
+   "error": "Supply at least one"
+  }
+ ]
+}

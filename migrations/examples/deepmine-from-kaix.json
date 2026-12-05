@@ -1,0 +1,14 @@
+{
+  "searchStringsArray": [
+    "dentist"
+  ],
+  "locationQuery": "Boise, Idaho, USA",
+  "maxCrawledPlacesPerSearch": 50,
+  "placeMinimumStars": "four",
+  "skipClosedPlaces": true,
+  "website": "withWebsite",
+  "searchMatching": "all",
+  "language": "en",
+  "maxImages": 0,
+  "scrapeContacts": true
+}

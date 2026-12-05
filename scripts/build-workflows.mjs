@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Render the checked-in n8n imports. Use --check to detect drift.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { b2bWorkflows } from './b2b-workflows.mjs';
 
 const mapsPlace = 'https://www.google.com/maps?cid=3545816279418932458';
 const api = 'https://api.apify.com/v2';
@@ -103,7 +104,7 @@ for (const row of rows) {
 if (!alerts.length) return [];
 return [{ json: {
   keys: alerts.map(({ key }) => key),
-  text: '*New 1–2 star Google reviews*\n' + alerts.map(({ line }) => line).join('\n'),
+  text: '*New 1- or 2-star Google reviews*\n' + alerts.map(({ line }) => line).join('\n'),
 } }];
 `.trim();
 
@@ -217,12 +218,13 @@ function buildWorkflow(kind) {
   };
 }
 
-for (const [kind, filename] of [
-  ['leads', 'google-maps-local-leads-sheets-crm.json'],
-  ['reviews', 'google-reviews-reputation-alerts-slack.json'],
+for (const [filename, workflow] of [
+  ['google-maps-local-leads-sheets-crm.json', buildWorkflow('leads')],
+  ['google-reviews-reputation-alerts-slack.json', buildWorkflow('reviews')],
+  ...b2bWorkflows(),
 ]) {
   const path = new URL('../n8n/' + filename, import.meta.url);
-  const expected = JSON.stringify(buildWorkflow(kind), null, 2) + '\n';
+  const expected = JSON.stringify(workflow, null, 2) + '\n';
   if (process.argv.includes('--check')) {
     if (readFileSync(path, 'utf8') !== expected) {
       console.error(filename + ' differs from the generated workflow.');

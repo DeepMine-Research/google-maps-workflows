@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from examples.langchain_reviews import review_records
-from migrations.convert_input import CONTRACTS, PROFILES, convert
+from migrations.convert_input import API_ONLY, CONTRACTS, PROFILES, convert
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "migrations" / "examples"
@@ -25,9 +25,9 @@ def read_json(path):
 
 
 def actor_contract(slug):
-    path = os.environ.get(SCHEMA_PATHS[slug])
+    path = os.environ.get(SCHEMA_PATHS.get(slug, ""))
     if not path:
-        return CONTRACTS[slug]
+        return {**CONTRACTS[slug], **API_ONLY.get(slug, {})}
     properties = read_json(Path(path))["properties"]
     return {name: {field: spec[field] for field in FIELDS if field in spec} for name, spec in properties.items()}
 
@@ -50,7 +50,8 @@ class Verification(unittest.TestCase):
 
     def test_snapshots_match_supplied_schemas(self):
         for slug in SCHEMA_PATHS:
-            self.assertEqual(CONTRACTS[slug], actor_contract(slug), slug)
+            if os.environ.get(SCHEMA_PATHS[slug]):
+                self.assertEqual(CONTRACTS[slug], actor_contract(slug), slug)
 
     def test_documented_examples_and_cli_output(self):
         for name, slug in (("places", "google-maps-scraper"), ("reviews", "google-reviews-scraper")):

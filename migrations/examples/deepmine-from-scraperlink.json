@@ -1,0 +1,14 @@
+{
+  "searchStringsArray": [
+    "coffee shop"
+  ],
+  "locationQuery": "Austin, Texas, USA",
+  "maxCrawledPlacesPerSearch": 50,
+  "countryCode": "us",
+  "language": "en",
+  "skipClosedPlaces": true,
+  "scrapeContacts": false,
+  "maxImages": 0,
+  "maxReviews": 5,
+  "reviewsSort": "newest"
+}

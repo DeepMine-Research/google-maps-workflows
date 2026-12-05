@@ -1,0 +1,370 @@
+{
+  "name": "Google Maps Review and Owner Reply Monitor",
+  "nodes": [
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000001",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 */3 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000002",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000003",
+      "name": "Start Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        100
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/deepmine~google-maps-reviews-scraper/runs?timeout=240&maxTotalChargeUsd=0.10",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"startUrls\": [\n    {\n      \"url\": \"https://www.google.com/maps?cid=3545816279418932458\"\n    },\n    {\n      \"url\": \"https://www.google.com/maps/place/Franklin+Barbecue/@30.2701,-97.7313,17z/data=!4m6!3m5!1s0x8644b5a4ae3bcc33:0x31aba8abf8f64c84!8m2!3d30.2701!4d-97.7313\"\n    }\n  ],\n  \"maxReviews\": 100,\n  \"reviewsSort\": \"newest\",\n  \"reviewsStartDate\": \"14 days\",\n  \"reviewsOrigin\": \"google\",\n  \"personalData\": false\n}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000004",
+      "name": "Wait 15 Seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        100
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 15,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000005",
+      "name": "Get Run Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        100
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/actor-runs/{{ $json.data.id }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000006",
+      "name": "Run Still Active?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "82f4a1d5-dc79-45c5-9a09-400000000099",
+              "leftValue": "={{ ['READY', 'RUNNING', 'TIMING-OUT', 'ABORTING'].includes($json.data.status) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000007",
+      "name": "Check Actor Success",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const run = $input.first().json.data;\nif (run?.status !== 'SUCCEEDED' || !run.defaultDatasetId) {\n  throw new Error('Apify run ended with ' + (run?.status ?? 'unknown status') + '.');\n}\nreturn [{ json: { datasetId: run.defaultDatasetId } }];"
+      }
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000008",
+      "name": "Read Dataset",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/datasets/{{ $json.datasetId }}/items?clean=true&limit=500",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000009",
+      "name": "Track Reviews and Owner Replies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.first().json.body;\nif (!Array.isArray(rows)) throw new Error('Expected an Apify dataset array.');\nconst text = (value) => typeof value === 'string' ? value.trim() : '';\nconst list = (value) => Array.isArray(value) ? value.map(text).filter(Boolean) : [];\nconst count = (value) => Number.isSafeInteger(value) && value >= 0 ? value : '';\nconst score = (value) => typeof value === 'number' && value >= 0 && value <= 5 ? value : '';\nconst placeKey = (value) => /^[A-Za-z0-9_-]{6,}$/.test(text(value)) ? text(value) : '';\nconst mapsLink = (value) => /^https:\\/\\/(?:www\\.)?google\\.com\\/maps(?:[/?]|$)[^\\s<>|]*$/.test(text(value)) ? text(value) : '';\nconst slack = (value, length) => text(value).replace(/[\\s\\u0000-\\u001F]+/g, ' ').slice(0, length)\n  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\nconst MAX_STARS = 2;\nconst REPLY_HOURS = 48;\nconst WINDOW_DAYS = 14;\nconst LIMIT = 20;\nconst now = Date.now();\nconst hour = 60 * 60 * 1000;\nconst state = $getWorkflowStaticData('global');\nconst tracked = state.tracked ?? {};\nconst when = (value) => /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$/.test(text(value)) ? Date.parse(value) : NaN;\nconst html = (value) => text(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst updates = {};\nconst fresh = [];\nconst waiting = [];\nconst answered = [];\n\nfor (const row of rows) {\n  if (!row || !Number.isInteger(row.stars) || row.stars < 1 || row.stars > MAX_STARS) continue;\n  const reviewId = text(row.reviewId);\n  const place = placeKey(row.placeId) || mapsLink(row.url);\n  const link = mapsLink(row.reviewUrl) || mapsLink(row.url);\n  const published = when(row.publishedAtDate);\n  if (!reviewId || !place || !link || !Number.isFinite(published)) continue;\n  if (published < now - WINDOW_DAYS * 24 * hour || published > now + hour) continue;\n  const key = JSON.stringify([place, reviewId]);\n  if (Object.hasOwn(updates, key)) continue;\n\n  // Google may show a reply without its exact time; then the reply counts from the run that first saw it.\n  const replyAt = when(row.responseFromOwnerDate);\n  const replied = text(row.responseFromOwnerText) !== '' || Number.isFinite(replyAt);\n  const previous = tracked[key];\n  const late = !replied && now - published >= REPLY_HOURS * hour;\n  const item = {\n    stars: row.stars,\n    place: slack(row.title || row.placeName, 80) || 'Google Maps listing',\n    placeHtml: html(row.title || row.placeName) || 'Google Maps listing',\n    link,\n    date: new Date(published).toISOString().slice(0, 10),\n    excerpt: slack(row.text || row.textTranslated, 180),\n    excerptHtml: html(text(row.text || row.textTranslated).slice(0, 180)),\n    hours: Number.isFinite(replyAt) ? Math.max(0, Math.round((replyAt - published) / hour * 10) / 10) : null,\n  };\n  const record = { published, repliedAt: replied ? (Number.isFinite(replyAt) ? replyAt : now) : null, late: late || previous?.late === true };\n  if (!previous) fresh.push({ ...item, replied });\n  else if (previous.repliedAt == null && replied) answered.push(item);\n  else if (late && previous.repliedAt == null && previous.late !== true) waiting.push(item);\n  else continue;\n  updates[key] = record;\n}\n\nif (!Object.keys(updates).length) return [];\nconst anchor = (item) => '<' + item.link.replace(/&/g, '&amp;') + '|Review>';\nconst more = (items) => items.length > LIMIT ? ['• ' + (items.length - LIMIT) + ' more in this run'] : [];\nconst lines = [];\nconst parts = [];\nif (fresh.length) {\n  lines.push('*New ' + MAX_STARS + '-star or lower reviews*');\n  parts.push('<h3>New ' + MAX_STARS + '-star or lower reviews</h3><ul>');\n  for (const item of fresh.slice(0, LIMIT)) {\n    const status = item.replied ? 'owner replied' : 'no owner reply yet';\n    lines.push('• ' + item.stars + '/5 · ' + item.place + ' · ' + anchor(item) + ' · ' + item.date + ' · ' + status\n      + (item.excerpt ? '\\n  ' + item.excerpt : ''));\n    parts.push('<li>' + item.stars + '/5 · ' + item.placeHtml + ' · <a href=\"' + html(item.link) + '\">Review</a> · '\n      + item.date + ' · ' + status + (item.excerptHtml ? '<br>' + item.excerptHtml : '') + '</li>');\n  }\n  lines.push(...more(fresh));\n  parts.push('</ul>');\n}\nif (waiting.length) {\n  lines.push('*No owner reply after ' + REPLY_HOURS + ' hours*');\n  parts.push('<h3>No owner reply after ' + REPLY_HOURS + ' hours</h3><ul>');\n  for (const item of waiting.slice(0, LIMIT)) {\n    lines.push('• ' + item.stars + '/5 · ' + item.place + ' · ' + anchor(item) + ' · posted ' + item.date);\n    parts.push('<li>' + item.stars + '/5 · ' + item.placeHtml + ' · <a href=\"' + html(item.link) + '\">Review</a> · posted ' + item.date + '</li>');\n  }\n  lines.push(...more(waiting));\n  parts.push('</ul>');\n}\nif (answered.length) {\n  lines.push('*Owner replied*');\n  parts.push('<h3>Owner replied</h3><ul>');\n  for (const item of answered.slice(0, LIMIT)) {\n    const speed = item.hours === null ? 'reply time not shown' : 'replied ' + item.hours + ' hours after the review';\n    lines.push('• ' + item.stars + '/5 · ' + item.place + ' · ' + anchor(item) + ' · ' + speed);\n    parts.push('<li>' + item.stars + '/5 · ' + item.placeHtml + ' · <a href=\"' + html(item.link) + '\">Review</a> · ' + speed + '</li>');\n  }\n  lines.push(...more(answered));\n  parts.push('</ul>');\n}\nreturn [{ json: {\n  updates,\n  subject: 'Google reviews: ' + fresh.length + ' new, ' + waiting.length + ' awaiting a reply, ' + answered.length + ' replied',\n  text: lines.join('\\n'),\n  html: parts.join(''),\n} }];"
+      }
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000010",
+      "name": "Send Review Alerts to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1760,
+        200
+      ],
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false,
+          "unfurl_media": false
+        }
+      }
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000011",
+      "name": "Email a Copy",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1980,
+        200
+      ],
+      "parameters": {
+        "fromEmail": "alerts@example.com",
+        "toEmail": "team@example.com",
+        "subject": "={{ $('Track Reviews and Owner Replies').first().json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $('Track Reviews and Owner Replies').first().json.html }}",
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "id": "82f4a1d5-dc79-45c5-9a09-400000000012",
+      "name": "Remember Tracked Reviews",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const slack = $('Send Review Alerts to Slack').first().json;\nif (slack.ok !== true) throw new Error('Slack did not confirm delivery.');\nconst state = $getWorkflowStaticData('global');\nconst cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;\nconst tracked = Object.fromEntries(Object.entries(state.tracked ?? {}).filter(([, item]) => item.published >= cutoff));\nconst { updates } = $('Track Reviews and Owner Replies').first().json;\nObject.assign(tracked, updates);\nstate.tracked = tracked;\nreturn [{ json: { tracked: Object.keys(updates).length } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Start Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Start Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Actor": {
+      "main": [
+        [
+          {
+            "node": "Wait 15 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 15 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Get Run Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Run Status": {
+      "main": [
+        [
+          {
+            "node": "Run Still Active?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Still Active?": {
+      "main": [
+        [
+          {
+            "node": "Wait 15 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Actor Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Actor Success": {
+      "main": [
+        [
+          {
+            "node": "Read Dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Dataset": {
+      "main": [
+        [
+          {
+            "node": "Track Reviews and Owner Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Track Reviews and Owner Replies": {
+      "main": [
+        [
+          {
+            "node": "Send Review Alerts to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Review Alerts to Slack": {
+      "main": [
+        [
+          {
+            "node": "Email a Copy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email a Copy": {
+      "main": [
+        [
+          {
+            "node": "Remember Tracked Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "executionTimeout": 540
+  },
+  "active": false
+}

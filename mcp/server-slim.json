@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "google-maps": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=deepmine/google-maps-scraper,deepmine/google-maps-reviews-scraper,deepmine/google-maps-email-extractor,deepmine/google-maps-photos-scraper,get-dataset-items"
+    }
+  }
+}
