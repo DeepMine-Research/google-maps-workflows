@@ -66,5 +66,34 @@
     "postalCode": {"type": "string"},
     "customGeolocation": {"type": "object"},
     "proxyConfiguration": {"type": "object"}
+  },
+  "google-maps-reviews-scraper": {
+    "startUrls": {"type": "array"},
+    "placeIds": {"type": "array"},
+    "maxReviews": {"type": "integer", "minimum": 0},
+    "reviewsSort": {"type": "string", "enum": ["newest", "mostRelevant", "highestRanking", "lowestRanking"]},
+    "reviewsStartDate": {"type": "string"},
+    "reviewsEndDate": {"type": "string"},
+    "reviewsFilterString": {"type": "string"},
+    "searchStringsArray": {"type": "array"},
+    "locationQuery": {"type": "string"},
+    "maxCrawledPlacesPerSearch": {"type": "integer", "minimum": 1},
+    "reviewsOrigin": {"type": "string", "enum": ["all", "google"]},
+    "personalData": {"type": "boolean"},
+    "language": {"type": "string"},
+    "proxyConfiguration": {"type": "object"}
+  },
+  "google-maps-photos-scraper": {
+    "startUrls": {"type": "array"},
+    "placeIds": {"type": "array"},
+    "photoCategories": {"type": "array"},
+    "maxPhotosPerPlace": {"type": "integer", "minimum": 0},
+    "imageSize": {"type": "string", "enum": ["original", "large", "medium", "thumbnail"]},
+    "searchStringsArray": {"type": "array"},
+    "locationQuery": {"type": "string"},
+    "maxCrawledPlacesPerSearch": {"type": "integer", "minimum": 1},
+    "customGeolocation": {"type": "object"},
+    "language": {"type": "string", "enum": ["en", "es", "fr", "de", "it", "pt-BR", "pt-PT", "nl", "pl", "cs", "sk", "hu", "ro", "bg", "el", "tr", "ru", "uk", "sv", "da", "no", "fi", "et", "lv", "lt", "hr", "sl", "sr", "ja", "ko", "zh-CN", "zh-TW", "th", "vi", "id", "ms", "fil", "hi", "ar", "he", "fa"]},
+    "proxyConfiguration": {"type": "object"}
   }
 }
