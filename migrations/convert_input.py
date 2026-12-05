@@ -166,9 +166,12 @@ def point(lat, lng, radius_km):
     return area
 
 
-def images(enabled, count, notes):
+def images(enabled, count, notes, zero_is_all=False):
     if not enabled:
         return 0
+    if count == 0 and zero_is_all:
+        notes.append(f"maxPhotos 0 means every photo; maxImages is {MAX_IMAGES} at most, so it becomes {MAX_IMAGES}.")
+        return MAX_IMAGES
     if count > MAX_IMAGES:
         notes.append(f"maxImages is {MAX_IMAGES} at most; {count} becomes {MAX_IMAGES}.")
     return min(count, MAX_IMAGES)
@@ -202,8 +205,8 @@ def from_scraperlink(data, notes):
     terms = text_list("query", get(data, "query", []))
     if terms:
         out["searchStringsArray"] = terms
-    places = text_list("location", get(data, "location", "")) + text_list("locations", get(data, "locations", []))
-    places = list(dict.fromkeys(places))
+    # ScraperLink reads location only when locations is empty.
+    places = text_list("locations", get(data, "locations", [])) or text_list("location", get(data, "location", ""))
     if len(places) == 1:
         out["locationQuery"] = places[0]
     elif places:
@@ -212,12 +215,13 @@ def from_scraperlink(data, notes):
     out["maxCrawledPlacesPerSearch"] = whole("num", get(data, "num", 200), 1)
     if not blank(data.get("gl")):
         out["countryCode"] = country("gl", data["gl"])
+    # ScraperLink ignores hl when languages is set.
     languages = text_list("languages", get(data, "languages", []))
-    if not blank(data.get("hl")) and one("hl", data["hl"]):
-        out["language"] = one("hl", data["hl"])
-    elif len(languages) == 1:
+    need(len(languages) <= 1, "Run one input per language; the destination reads one.")
+    if languages:
         out["language"] = languages[0]
-    need(len(languages) <= 1 or "language" in out, "Run one input per language; the destination reads one.")
+    elif not blank(data.get("hl")) and one("hl", data["hl"]):
+        out["language"] = one("hl", data["hl"])
     if not blank(data.get("placeIds")):
         out["placeIds"] = text_list("placeIds", data["placeIds"])
     if not blank(data.get("startUrls")):
@@ -262,7 +266,11 @@ def from_kaix(data, notes):
         out["searchStringsArray"] = list(dict.fromkeys(terms))
     if not blank(data.get("location")) and one("location", data["location"]):
         out["locationQuery"] = one("location", data["location"])
-    out["maxCrawledPlacesPerSearch"] = whole("maxResults", get(data, "maxResults", 20), 1)
+    limit = whole("maxResults", get(data, "maxResults", 20), 0)
+    if limit:
+        out["maxCrawledPlacesPerSearch"] = limit
+    else:
+        notes.append("maxResults 0 means no limit; maxCrawledPlacesPerSearch is left out.")
     if data.get("minRating") is not None:
         rating = data["minRating"]
         if isinstance(rating, str):
@@ -286,7 +294,7 @@ def from_kaix(data, notes):
         if not blank(data.get(key)) and one(key, data[key]):
             out[key] = one(key, data[key])
     out["maxImages"] = images(switch("includePhotos", get(data, "includePhotos", False)),
-                              whole("maxPhotos", get(data, "maxPhotos", 200), 0), notes)
+                              whole("maxPhotos", get(data, "maxPhotos", 200), 0), notes, zero_is_all=True)
     out["scrapeContacts"] = switch("includeContacts", get(data, "includeContacts", False))
     if not blank(data.get("placeIds")):
         out["placeIds"] = text_list("placeIds", data["placeIds"])

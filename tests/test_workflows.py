@@ -27,14 +27,15 @@ def read_json(path):
 def actor_contract(slug):
     path = os.environ.get(SCHEMA_PATHS.get(slug, ""))
     if not path:
-        return {**CONTRACTS[slug], **API_ONLY.get(slug, {})}
+        return CONTRACTS[slug]
     properties = read_json(Path(path))["properties"]
     return {name: {field: spec[field] for field in FIELDS if field in spec} for name, spec in properties.items()}
 
 
 class Verification(unittest.TestCase):
     def check_schema(self, slug, data):
-        fields = actor_contract(slug)
+        # Keys the Actor reads from API input without showing them on its form (see api-only-input-keys.json).
+        fields = {**actor_contract(slug), **API_ONLY.get(slug, {})}
         for key, value in data.items():
             with self.subTest(actor=slug, key=key):
                 self.assertIn(key, fields)
@@ -50,8 +51,7 @@ class Verification(unittest.TestCase):
 
     def test_snapshots_match_supplied_schemas(self):
         for slug in SCHEMA_PATHS:
-            if os.environ.get(SCHEMA_PATHS[slug]):
-                self.assertEqual(CONTRACTS[slug], actor_contract(slug), slug)
+            self.assertEqual(CONTRACTS[slug], actor_contract(slug), slug)
 
     def test_documented_examples_and_cli_output(self):
         for name, slug in (("places", "google-maps-scraper"), ("reviews", "google-reviews-scraper")):

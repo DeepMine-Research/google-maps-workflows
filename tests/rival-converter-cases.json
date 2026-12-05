@@ -65,7 +65,6 @@
     "customGeolocation": null,
     "hl": "en",
     "languages": [
-     "en",
      "fr"
     ]
    },
@@ -75,7 +74,7 @@
     ],
     "locationQuery": "Boise, ID",
     "maxCrawledPlacesPerSearch": 200,
-    "language": "en",
+    "language": "fr",
     "scrapeContacts": false,
     "maxImages": 0,
     "maxReviews": 0,
@@ -208,6 +207,121 @@
     "placeIds": [
      "ChIJN1t_tDeuEmsRUsoyG83frY4"
     ]
+   },
+   "notes": []
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "florist"
+    ],
+    "location": "Ignored, TX",
+    "locations": [
+     "Austin, TX",
+     "Dallas, TX"
+    ],
+    "hl": "de"
+   },
+   "output": {
+    "searchStringsArray": [
+     "florist"
+    ],
+    "locations": [
+     "Austin, TX",
+     "Dallas, TX"
+    ],
+    "maxCrawledPlacesPerSearch": 200,
+    "language": "de",
+    "scrapeContacts": false,
+    "maxImages": 0,
+    "maxReviews": 0
+   },
+   "notes": [
+    "Each search term runs in each location; locations is read from API input."
+   ]
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "florist"
+    ],
+    "location": "Austin, TX",
+    "locations": [],
+    "languages": [],
+    "hl": "de"
+   },
+   "output": {
+    "searchStringsArray": [
+     "florist"
+    ],
+    "locationQuery": "Austin, TX",
+    "maxCrawledPlacesPerSearch": 200,
+    "language": "de",
+    "scrapeContacts": false,
+    "maxImages": 0,
+    "maxReviews": 0
+   },
+   "notes": []
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "florist"
+    ],
+    "location": "Ignored, TX",
+    "locations": [
+     "Dallas, TX"
+    ]
+   },
+   "output": {
+    "searchStringsArray": [
+     "florist"
+    ],
+    "locationQuery": "Dallas, TX",
+    "maxCrawledPlacesPerSearch": 200,
+    "scrapeContacts": false,
+    "maxImages": 0,
+    "maxReviews": 0
+   },
+   "notes": []
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "florist",
+    "maxResults": 0,
+    "includePhotos": true,
+    "maxPhotos": 0
+   },
+   "output": {
+    "searchStringsArray": [
+     "florist"
+    ],
+    "maxImages": 100,
+    "scrapeContacts": false
+   },
+   "notes": [
+    "maxResults 0 means no limit; maxCrawledPlacesPerSearch is left out.",
+    "maxPhotos 0 means every photo; maxImages is 100 at most, so it becomes 100."
+   ]
+  },
+  {
+   "profile": "kaix",
+   "input": {
+    "query": "florist",
+    "includePhotos": false,
+    "maxPhotos": 0
+   },
+   "output": {
+    "searchStringsArray": [
+     "florist"
+    ],
+    "maxCrawledPlacesPerSearch": 20,
+    "maxImages": 0,
+    "scrapeContacts": false
    },
    "notes": []
   },
@@ -378,6 +492,20 @@
     "query": [
      "x"
     ],
+    "hl": "en",
+    "languages": [
+     "en",
+     "fr"
+    ]
+   },
+   "error": "one input per language"
+  },
+  {
+   "profile": "scraperlink",
+   "input": {
+    "query": [
+     "x"
+    ],
     "latitude": 1
    },
    "error": "latitude and longitude"
@@ -491,7 +619,7 @@
    "profile": "kaix",
    "input": {
     "query": "x",
-    "maxResults": 0
+    "maxResults": -1
    },
    "error": "maxResults must be"
   },

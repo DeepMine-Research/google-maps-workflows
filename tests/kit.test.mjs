@@ -74,3 +74,25 @@ test('the review monitor reads the reply fields the reviews Actor writes', () =>
   assert.match(digest.json.text, /owner replied/);
   assert.deepEqual(Object.values(digest.json.updates)[0].repliedAt, Date.parse(row.responseFromOwnerDate));
 });
+
+test('ScraperLink languages beat hl, and locations replace location', () => {
+  const base = { query: ['cafe'] };
+  assert.equal(convertWithNotes('scraperlink', { ...base, hl: 'en', languages: ['fr'] }).output.language, 'fr');
+  assert.equal(convertWithNotes('scraperlink', { ...base, hl: 'de', languages: [] }).output.language, 'de');
+  assert.throws(() => convertWithNotes('scraperlink', { ...base, hl: 'en', languages: ['en', 'fr'] }),
+    /Run one input per language; the destination reads one\./);
+  const one = convertWithNotes('scraperlink', { ...base, location: 'Ignored, TX', locations: ['Dallas, TX'] }).output;
+  assert.deepEqual([one.locationQuery, one.locations], ['Dallas, TX', undefined]);
+  const two = convertWithNotes('scraperlink', { ...base, location: 'Ignored, TX', locations: ['Austin, TX', 'Dallas, TX'] }).output;
+  assert.deepEqual([two.locationQuery, two.locations], [undefined, ['Austin, TX', 'Dallas, TX']]);
+  assert.equal(convertWithNotes('scraperlink', { ...base, location: 'Austin, TX', locations: [] }).output.locationQuery, 'Austin, TX');
+});
+
+test('Kaix maxResults 0 and maxPhotos 0 mean every place and the most photos a row holds', () => {
+  const { output, notes } = convertWithNotes('kaix', { query: 'cafe', maxResults: 0, includePhotos: true, maxPhotos: 0 });
+  assert.equal(output.maxCrawledPlacesPerSearch, undefined);
+  assert.equal(output.maxImages, 100);
+  assert.ok(notes.some((note) => note.includes('maxResults 0')));
+  assert.ok(notes.some((note) => note.includes('maxPhotos 0') && note.includes('100')));
+  assert.equal(convertWithNotes('kaix', { query: 'cafe', includePhotos: false, maxPhotos: 0 }).output.maxImages, 0);
+});

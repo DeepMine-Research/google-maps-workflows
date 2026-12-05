@@ -82,14 +82,14 @@ To get reviews in each place row, add `"maxReviews": 10` and `"reviewsSort": "ne
 | --- | --- |
 | `query`, `searchTerms` | `searchStringsArray` |
 | `location` | `locationQuery` |
-| `maxResults` | `maxCrawledPlacesPerSearch`. A missing `maxResults` becomes `20`, Kaix's default. |
+| `maxResults` | `maxCrawledPlacesPerSearch`. A missing `maxResults` becomes `20`, Kaix's default. A `maxResults` of `0` leaves the field out, so every place Google lists is returned. |
 | `minRating` | `placeMinimumStars`: `2`, `2.5`, `3`, `3.5`, `4`, or `4.5` become `two` through `fourAndHalf`. The converter stops on other values. |
 | `websiteFilter` | `website`: `all` becomes `allPlaces` |
 | `titleMatch` | `searchMatching`: `contains` becomes `only_includes`, `exact` becomes `only_exact` |
 | `categoryFilters` | `categoryFilterWords` |
 | `country` | `countryCode`, as a two-letter code |
 | `state`, `county`, `city`, `postalCode`, `language`, `placeIds`, `skipClosedPlaces`, `proxyConfiguration` | Same name |
-| `includePhotos`, `maxPhotos` | `maxImages`, up to 100; `0` when `includePhotos` is off |
+| `includePhotos`, `maxPhotos` | `maxImages`, up to 100; `0` when `includePhotos` is off. With `includePhotos` on, a `maxPhotos` of `0` (every photo) becomes `100`, the most a place row holds, and the converter prints a note. For every photo of a place, use [Google Maps Photos Scraper](https://apify.com/deepmine/google-maps-photos-scraper). |
 | `includeContacts` | `scrapeContacts`. A missing value becomes `false`, Kaix's default. |
 | `latitude`, `longitude`, `radius`, `radiusUnit` | `customGeolocation`, a GeoJSON Point with `radiusKm`. Miles are converted to kilometers. |
 | `searchType`, `includeRichFields`, `maxResultsPerCompany` | Dropped: coordinates set the area, and every row includes popular times and place details. |

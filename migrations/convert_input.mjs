@@ -143,8 +143,12 @@ function point(lat, lng, radiusKm) {
   }
   return area;
 }
-function images(enabled, count, notes) {
+function images(enabled, count, notes, zeroIsAll = false) {
   if (!enabled) return 0;
+  if (count === 0 && zeroIsAll) {
+    notes.push(`maxPhotos 0 means every photo; maxImages is ${MAX_IMAGES} at most, so it becomes ${MAX_IMAGES}.`);
+    return MAX_IMAGES;
+  }
   if (count > MAX_IMAGES) notes.push(`maxImages is ${MAX_IMAGES} at most; ${count} becomes ${MAX_IMAGES}.`);
   return Math.min(count, MAX_IMAGES);
 }
@@ -176,7 +180,9 @@ function fromScraperlink(data, notes) {
   const out = {};
   const terms = textList('query', get(data, 'query', []));
   if (terms.length) out.searchStringsArray = terms;
-  const places = [...new Set([...textList('location', get(data, 'location', '')), ...textList('locations', get(data, 'locations', []))])];
+  // ScraperLink reads location only when locations is empty.
+  const listed = textList('locations', get(data, 'locations', []));
+  const places = listed.length ? listed : textList('location', get(data, 'location', ''));
   if (places.length === 1) out.locationQuery = places[0];
   else if (places.length) {
     out.locations = places;
@@ -184,10 +190,11 @@ function fromScraperlink(data, notes) {
   }
   out.maxCrawledPlacesPerSearch = whole('num', get(data, 'num', 200), 1);
   if (!blank(data.gl)) out.countryCode = country('gl', data.gl);
+  // ScraperLink ignores hl when languages is set.
   const languages = textList('languages', get(data, 'languages', []));
-  if (!blank(data.hl) && one('hl', data.hl)) out.language = one('hl', data.hl);
-  else if (languages.length === 1) [out.language] = languages;
-  need(languages.length <= 1 || out.language, 'Run one input per language; the destination reads one.');
+  need(languages.length <= 1, 'Run one input per language; the destination reads one.');
+  if (languages.length) [out.language] = languages;
+  else if (!blank(data.hl) && one('hl', data.hl)) out.language = one('hl', data.hl);
   if (!blank(data.placeIds)) out.placeIds = textList('placeIds', data.placeIds);
   if (!blank(data.startUrls)) out.startUrls = startUrls(data.startUrls);
   if (data.skipClosedPlaces !== null && data.skipClosedPlaces !== undefined) {
@@ -226,7 +233,9 @@ function fromKaix(data, notes) {
   const terms = [...new Set([...textList('query', get(data, 'query', '')), ...textList('searchTerms', get(data, 'searchTerms', []))])];
   if (terms.length) out.searchStringsArray = terms;
   if (!blank(data.location) && one('location', data.location)) out.locationQuery = one('location', data.location);
-  out.maxCrawledPlacesPerSearch = whole('maxResults', get(data, 'maxResults', 20), 1);
+  const limit = whole('maxResults', get(data, 'maxResults', 20), 0);
+  if (limit) out.maxCrawledPlacesPerSearch = limit;
+  else notes.push('maxResults 0 means no limit; maxCrawledPlacesPerSearch is left out.');
   if (data.minRating !== null && data.minRating !== undefined) {
     let rating = data.minRating;
     if (typeof rating === 'string') {
@@ -252,7 +261,7 @@ function fromKaix(data, notes) {
   for (const key of ['state', 'county', 'city', 'postalCode', 'language']) {
     if (!blank(data[key]) && one(key, data[key])) out[key] = one(key, data[key]);
   }
-  out.maxImages = images(toggle('includePhotos', get(data, 'includePhotos', false)), whole('maxPhotos', get(data, 'maxPhotos', 200), 0), notes);
+  out.maxImages = images(toggle('includePhotos', get(data, 'includePhotos', false)), whole('maxPhotos', get(data, 'maxPhotos', 200), 0), notes, true);
   out.scrapeContacts = toggle('includeContacts', get(data, 'includeContacts', false));
   if (!blank(data.placeIds)) out.placeIds = textList('placeIds', data.placeIds);
   if (!blank(data.proxyConfiguration)) {

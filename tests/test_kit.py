@@ -184,6 +184,47 @@ class RivalConverters(InputCheck):
                     self.assertEqual(result.stdout, "")
                     self.assertIn(case["error"], result.stderr)
 
+    def converted(self, profile, data):
+        """Convert in Python and through both CLIs; all three must agree."""
+        output, notes = convert_with_notes(profile, data)
+        for cli in CLIS:
+            result = run(cli, profile, data)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout), output)
+            self.assertEqual(re.findall(r"^Note: (.*)$", result.stderr, re.M), notes)
+        return output, notes
+
+    def test_scraperlink_languages_take_precedence_over_hl(self):
+        output, _ = self.converted("scraperlink", {"query": ["cafe"], "hl": "en", "languages": ["fr"]})
+        self.assertEqual(output["language"], "fr")
+        output, _ = self.converted("scraperlink", {"query": ["cafe"], "hl": "de", "languages": []})
+        self.assertEqual(output["language"], "de")
+        with self.assertRaisesRegex(ValueError, "Run one input per language; the destination reads one."):
+            convert_with_notes("scraperlink", {"query": ["cafe"], "hl": "en", "languages": ["en", "fr"]})
+
+    def test_scraperlink_locations_replace_location(self):
+        output, _ = self.converted("scraperlink", {"query": ["cafe"], "location": "Ignored, TX", "locations": ["Dallas, TX"]})
+        self.assertEqual(output["locationQuery"], "Dallas, TX")
+        self.assertNotIn("locations", output)
+        output, _ = self.converted("scraperlink", {"query": ["cafe"], "location": "Ignored, TX",
+                                                   "locations": ["Austin, TX", "Dallas, TX"]})
+        self.assertEqual(output["locations"], ["Austin, TX", "Dallas, TX"])
+        self.assertNotIn("locationQuery", output)
+        output, _ = self.converted("scraperlink", {"query": ["cafe"], "location": "Austin, TX", "locations": []})
+        self.assertEqual(output["locationQuery"], "Austin, TX")
+
+    def test_kaix_zero_limits_mean_all(self):
+        output, notes = self.converted("kaix", {"query": "cafe", "maxResults": 0, "includePhotos": True, "maxPhotos": 0})
+        self.assertNotIn("maxCrawledPlacesPerSearch", output)
+        self.assertEqual(output["maxImages"], 100)
+        self.assertTrue(any("maxResults 0" in note for note in notes))
+        self.assertTrue(any("maxPhotos 0" in note and "100" in note for note in notes))
+        output, _ = self.converted("kaix", {"query": "cafe", "includePhotos": False, "maxPhotos": 0})
+        self.assertEqual((output["maxImages"], output["maxCrawledPlacesPerSearch"]), (0, 20))
+        guide = (MIGRATIONS / "switch-from-kaix-google-maps-places-scraper.md").read_text(encoding="utf-8")
+        self.assertIn("`maxResults` of `0`", guide)
+        self.assertIn("`maxPhotos` of `0`", guide)
+
     def test_every_source_field_maps_or_stops_cleanly(self):
         samples = {"string": "sample", "boolean": True, "integer": 3, "number": 4.5, "array": ["sample"],
                    "object": {"sample": 1}}
@@ -213,6 +254,25 @@ class Templates(InputCheck):
                     if node["type"] == "n8n-nodes-base.code":
                         for key in re.findall(r"\brow\??\.([A-Za-z_]\w*)", node["parameters"]["jsCode"]):
                             self.assertIn(key, OUTPUT_FIELDS[actor], f"{node['name']} reads {key}")
+
+
+class LiveSchemaCheck(unittest.TestCase):
+    def test_workflow_tests_pass_with_supplied_schema_files(self):
+        """API-only keys such as locations must still be accepted when fresh schema files replace the contracts."""
+        import os
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            env = dict(os.environ)
+            for slug, variable in (("google-maps-scraper", "MAPS_SNAPSHOT_SCHEMA"),
+                                   ("google-reviews-scraper", "REVIEWS_SNAPSHOT_SCHEMA"),
+                                   ("google-maps-email-extractor", "EMAIL_SNAPSHOT_SCHEMA")):
+                path = Path(folder) / f"{slug}.json"
+                path.write_text(json.dumps({"properties": CONTRACTS[slug]}), encoding="utf-8")
+                env[variable] = str(path)
+            result = subprocess.run([sys.executable, "-m", "unittest", "tests.test_workflows"], cwd=ROOT, env=env,
+                                    capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr[-2000:])
 
 
 class McpKit(InputCheck):
