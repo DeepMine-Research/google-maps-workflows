@@ -46,11 +46,11 @@ Keep the same `startUrls` objects or `placeIds`. Keep explicit `maxReviews` and 
 
 ## Price per 1,000 review rows
 
-USD on December 2, 2026. See [Compass pricing](https://apify.com/compass/Google-Maps-Reviews-Scraper/pricing) and [DeepMine pricing](https://apify.com/deepmine/google-reviews-scraper/pricing).
+USD on December 11, 2026. See [Compass pricing](https://apify.com/compass/Google-Maps-Reviews-Scraper/pricing) and [DeepMine pricing](https://apify.com/deepmine/google-reviews-scraper/pricing).
 
-| Actor | Free | Bronze | Silver | Gold | Platinum | Diamond | Start |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Compass Google Maps Reviews Scraper | $0.60 | $0.45 | $0.40 | $0.30 | $0.20 | $0.15 | $0.00005 |
-| DeepMine Google Reviews Scraper | $0.039 | $0.035 | $0.030 | $0.025 | $0.025 | $0.025 | $0 |
+| Actor | Free | Bronze | Silver | Gold | Start, per GB of memory (1 GB minimum) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Compass Google Maps Reviews Scraper | $0.60 | $0.45 | $0.40 | $0.30 | $0.00005 |
+| DeepMine Google Reviews Scraper | $0.039 | $0.035 | $0.030 | $0.025 | $0 |
 
 This compares standalone review Actors, billed per review row. Compass Places has different review add-on pricing.

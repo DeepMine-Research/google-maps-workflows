@@ -32,12 +32,12 @@ The [Google Maps](https://apify.com/deepmine/google-maps/input-schema), [Google 
 
 ## Switch from another Google Maps Actor
 
-Each guide shows the Actor ID change in Python, Node.js, cURL, and n8n, the input fields that carry over, and published prices checked December 4, 2026.
+Each guide shows the Actor ID change in Python, Node.js, cURL, and n8n, the input fields that carry over, and published prices checked December 11, 2026.
 
 | Switching from | Guide |
 | --- | --- |
 | `compass/crawler-google-places` | [Change one line; contacts, filters, and reviews included](migrations/switch-from-compass-crawler-google-places.md) |
-| `compass/Google-Maps-Reviews-Scraper` | [Change one line; owner reply dates, 12x to 15x lower cost](migrations/switch-from-compass-google-maps-reviews-scraper.md) |
+| `compass/Google-Maps-Reviews-Scraper` | [Switch review exports and keep owner reply dates](migrations/switch-from-compass-google-maps-reviews-scraper.md) |
 | `lukaskrivka/google-maps-with-contact-details` | [Change one line; contacts included](migrations/switch-from-lukaskrivka-google-maps-with-contact-details.md) |
 | `scraperlink/google-maps-scraper` | [Change the Actor ID and convert the input; popular times and reviews included](migrations/switch-from-scraperlink-google-maps-scraper.md) |
 | `kaix/google-maps-places-scraper` | [Change the Actor ID and convert the input; reviews in the same row](migrations/switch-from-kaix-google-maps-places-scraper.md) |

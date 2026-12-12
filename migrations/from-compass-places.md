@@ -45,16 +45,16 @@ Run `python3 migrations/convert_input.py places migrations/examples/compass-plac
 
 ## Price per 1,000 places
 
-USD on December 2, 2026. See [Compass pricing](https://apify.com/compass/crawler-google-places/pricing) and [DeepMine pricing](https://apify.com/deepmine/google-maps-scraper/pricing) for current rates.
+USD on December 11, 2026. See [Compass pricing](https://apify.com/compass/crawler-google-places/pricing) and [DeepMine pricing](https://apify.com/deepmine/google-maps-scraper/pricing) for current rates.
 
-| Actor and options | Free | Bronze | Silver | Gold | Platinum | Diamond |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Compass base | $4.00 | $3.00 | $2.00 | $1.50 | $1.26 | $0.756 |
-| Compass company contacts add-on | $2.00 | $2.00 | $1.50 | $1.05 | $0.63 | $0.378 |
-| Compass base + company contacts | $6.00 | $5.00 | $3.50 | $2.55 | $1.89 | $1.134 |
-| DeepMine Google Maps Scraper, with or without website contacts | $0.39 | $0.32 | $0.25 | $0.19 | $0.19 | $0.19 |
-| DeepMine Google Maps Email Extractor, with syntax and mail-server checks | $0.49 | $0.45 | $0.39 | $0.35 | $0.35 | $0.35 |
+| Actor and options | Free | Bronze | Silver | Gold |
+| --- | ---: | ---: | ---: | ---: |
+| Compass base | $4.00 | $3.00 | $2.00 | $1.50 |
+| Compass company contacts add-on | $2.00 | $2.00 | $1.50 | $1.05 |
+| Compass base + company contacts | $6.00 | $5.00 | $3.50 | $2.55 |
+| DeepMine Google Maps Scraper, with or without website contacts | $0.09 | $0.07 | $0.06 | $0.05 |
+| DeepMine Google Maps Email Extractor, with syntax and mail-server checks | $0.49 | $0.45 | $0.39 | $0.35 |
 
-The Compass combined row assumes one company-contact event per place. Compass also charges $0.00005 per run start and has a $0.50 minimum **charge cap** for a run. Filters, detail pages, individual business leads, and decisive email verifications can incur separate charges. At Bronze, those last two add-ons cost $5 per 1,000 lead records and $4 per 1,000 decisive checks.
+The Compass combined row assumes one company-contact event per place. Compass also charges $0.00005 per GB of run memory at each start, at least 1 GB, so $0.0002 at its default 4 GB. It requires a maximum charge per run (`maxTotalChargeUsd`) of at least $0.50; that is a spending cap, not a fee. Filters, detail pages, individual business leads, and decisive email verifications can incur separate charges. Leads are billed per lead and verifications per decisive check: $100 per 1,000 of each on Free, and at Bronze $5 per 1,000 leads and $4 per 1,000 decisive checks.
 
 The two DeepMine Actors above have **no start fee and no separate website contact event**. In [Google Maps Email Extractor](https://apify.com/deepmine/google-maps-email-extractor/input-schema), `scrapeContacts: true` finds website contacts and `verifyEmails: true` includes syntax and mail-server checks at no additional charge. A place row may have zero emails; a passing check doesn't prove that the mailbox accepts mail. Compare per-place charges separately from the cost per usable contact.

@@ -1,4 +1,4 @@
-# Switch from Compass Google Maps Reviews Scraper: Owner Reply Dates, 12x to 15x Lower Cost
+# Switch from Compass Google Maps Reviews Scraper to DeepMine
 
 `deepmine/google-maps-reviews-scraper` reads every input field of [`compass/Google-Maps-Reviews-Scraper`](https://apify.com/compass/Google-Maps-Reviews-Scraper/input-schema) with the same names and values. A saved Compass input runs after you change one line: the Actor ID. Each review row carries the owner's reply and, when Google provides it, the exact reply time in `responseFromOwnerDate`.
 
@@ -139,15 +139,15 @@ The [review reply monitor template](../README.md#review-and-owner-reply-monitor)
 
 ## Cost per 1,000 reviews
 
-Published Apify Store prices on December 4, 2026, in USD per 1,000 reviews. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
+Published Apify Store prices on December 11, 2026, in USD per 1,000 reviews. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
 
 | | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
 | Compass Google Maps Reviews Scraper | $0.60 | $0.45 | $0.40 | $0.30 |
 | **DeepMine Google Maps Reviews Scraper** | **$0.039** | **$0.035** | **$0.030** | **$0.025** |
-| DeepMine is lower by | 15.4x | 12.9x | 13.3x | 12.0x |
+| Compass as a multiple of DeepMine | 15.4x | 12.9x | 13.3x | 12.0x |
 
-Compass also charges $0.00005 per GB of run memory at each start. DeepMine has no start fee. Runs on Apify's Free plan can return a limited preview of reviews; the run's status message says when that happens. See current rates on the [Compass pricing page](https://apify.com/compass/Google-Maps-Reviews-Scraper/pricing) and [DeepMine pricing page](https://apify.com/deepmine/google-maps-reviews-scraper/pricing).
+Compass also charges $0.00005 per GB of run memory, at least 1 GB, at each start. DeepMine has no start fee. Runs on Apify's Free plan can return a limited preview of reviews; the run's status message says when that happens. See current rates on the [Compass pricing page](https://apify.com/compass/Google-Maps-Reviews-Scraper/pricing) and [DeepMine pricing page](https://apify.com/deepmine/google-maps-reviews-scraper/pricing).
 
 ## What happens when a run finds nothing
 
