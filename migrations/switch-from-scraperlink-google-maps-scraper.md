@@ -38,7 +38,7 @@ python3 migrations/convert_input.py scraperlink saved-input.json > deepmine-inpu
 node migrations/convert_input.mjs scraperlink saved-input.json > deepmine-input.json
 ```
 
-The converter makes no network requests. It prints notes to stderr, and it stops with status 2 instead of guessing when an option has no equivalent. **Send the converted input, not the old one.** The DeepMine Actor does not read `query` or `location`, so an unconverted input runs the example search instead of yours.
+The converter makes no network requests. It prints notes to stderr, and it stops with status 2 instead of guessing when an option has no equivalent. **Send the converted input, not the old one.** The DeepMine Actor reads some ScraperLink field names, such as `query` and `location`, but not ScraperLink's defaults: a saved input without `num` stops at 200 places on ScraperLink and returns every place here, each one charged.
 
 A saved ScraperLink input:
 
@@ -106,17 +106,17 @@ Set `"scrapeContacts": true` to add website emails, phones, and social profiles 
 
 ## Cost per 1,000 places
 
-Published Apify Store prices on December 4, 2026, in USD per 1,000 places. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
+Published Apify Store prices on December 11, 2026, in USD per 1,000 places. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
 
 | | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
 | ScraperLink place row | $0.50 | $0.45 | $0.40 | $0.25 |
 | ScraperLink detail charge for popular times or place details | $0.25 | $0.25 | $0.25 | $0.25 |
 | **ScraperLink place with popular times** | **$0.75** | **$0.70** | **$0.65** | **$0.50** |
-| **DeepMine Google Maps Scraper, all included** | **$0.39** | **$0.32** | **$0.25** | **$0.19** |
-| DeepMine is lower by | 1.9x | 2.2x | 2.6x | 2.6x |
+| **DeepMine Google Maps Scraper, all included** | **$0.09** | **$0.07** | **$0.06** | **$0.05** |
+| ScraperLink total as a multiple of DeepMine | 8.3x | 10.0x | 10.8x | 10.0x |
 
-ScraperLink also charges $0.25 per 1,000 reviews, so 10 reviews per place add $2.50 per 1,000 places, and $0.00005 per GB of run memory at each start. DeepMine includes reviews in the place price and has no start fee. For plain place rows without popular times, DeepMine is 1.3x to 1.6x lower.
+ScraperLink also charges $0.25 per 1,000 reviews, so 10 reviews per place add $2.50 per 1,000 places, and $0.00005 per GB of run memory at each start. DeepMine includes reviews in the place price and has no start fee. For plain place rows without popular times, ScraperLink costs 5.0x to 6.7x the DeepMine price.
 
 Runs on Apify's Free plan can return a limited preview of places; the run's status message says when that happens. See current rates on the [ScraperLink pricing page](https://apify.com/scraperlink/google-maps-scraper/pricing) and [DeepMine pricing page](https://apify.com/deepmine/google-maps-scraper/pricing).
 
