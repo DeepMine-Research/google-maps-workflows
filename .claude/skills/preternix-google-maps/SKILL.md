@@ -10,12 +10,12 @@ Use the published input schema for the specific Actor. Keep place and review row
 | Goal | Actor |
 | --- | --- |
 | Business search with optional website contacts | `deepmine/google-maps-scraper` |
-| Search without contact enrichment | `deepmine/google-maps-extractor` |
-| Filter places by available email, phone, or website | `deepmine/google-maps-business-leads` |
+| Search without contact enrichment | `deepmine/google-maps-scraper` with `scrapeContacts: false` |
+| Filter places by available email, phone, or website | `deepmine/google-maps-scraper` with `onlyWithEmail`, `onlyWithPhone`, or `website: "withWebsite"` |
 | Check email syntax and mail servers | `deepmine/google-maps-email-extractor` with `verifyEmails: true` |
-| Find businesses without a listed website | `deepmine/google-maps-no-website-leads` |
+| Find businesses without a listed website | `deepmine/google-maps-scraper` with `website: "withoutWebsite"` |
 | Look up known locations | `deepmine/google-maps-place-details-scraper` |
-| Find a place's Instagram profile | `deepmine/google-maps-instagram-leads` |
+| Find a place's Instagram profile | `deepmine/google-maps-scraper` with `enrichSocialProfiles: true` |
 | Find recent reviews | `deepmine/google-reviews-scraper` |
 | Track owner replies and reply times | `deepmine/google-maps-reviews-scraper` |
 | Collect a place's photos | `deepmine/google-maps-photos-scraper` |

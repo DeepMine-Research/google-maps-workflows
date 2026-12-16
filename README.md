@@ -9,26 +9,44 @@ Find local businesses, build B2B lead lists with checked emails, track competito
 - [Connect an AI assistant with MCP](#connect-an-ai-assistant-with-mcp)
 - [Keep review citations in LangChain](#keep-review-citations-in-langchain)
 
+**All-in prices, checked December 15, 2026** (USD per 1,000 results, no start fees):
+
+| Actor | Use it for | Free | Business |
+| --- | --- | ---: | ---: |
+| [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper) | Places with emails, phones and social links | $0.07 | $0.05 |
+| [Google Maps Reviews Scraper](https://apify.com/deepmine/google-maps-reviews-scraper) | Reviews with owner replies and photos | $0.035 | $0.025 |
+
+For comparison, `compass/crawler-google-places` lists $4.00 on Free and $1.50 on Business per 1,000 places, and `compass/Google-Maps-Reviews-Scraper` lists $0.60 and $0.30 per 1,000 reviews.
+
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/deepmine~google-maps-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"searchStringsArray":["coffee shops"],"locationQuery":"Austin, TX","maxCrawledPlacesPerSearch":20}'
+```
+
 ## Choose an Actor
 
 | Actor and input schema | Use it for | Key inputs |
 | --- | --- | --- |
-| [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper/input-schema) | General place search with optional website contacts, reviews, and photos | `searchStringsArray`, `locationQuery`, `startUrls`, `scrapeContacts` |
-| [Google Maps Extractor](https://apify.com/deepmine/google-maps-extractor/input-schema) | Place data without website contact enrichment | `searchStringsArray`, `locationQuery`, `maxCrawledPlacesPerSearch` |
-| [Google Maps Business Leads](https://apify.com/deepmine/google-maps-business-leads/input-schema) | Keep businesses with a website, phone, or public email | `onlyWithWebsite`, `onlyWithPhone`, `onlyWithEmail` |
+| [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper/input-schema) | General place search with optional website contacts, reviews, and photos; set `scrapeContacts: false` for place data only | `searchStringsArray`, `locationQuery`, `startUrls`, `scrapeContacts` |
+| [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper/input-schema) | Keep businesses with a website, phone, or public email | `website: "withWebsite"`, `onlyWithPhone`, `onlyWithEmail` |
 | [Google Maps Email Extractor](https://apify.com/deepmine/google-maps-email-extractor/input-schema) | Find website emails and optionally check syntax and mail servers | `scrapeContacts`, `verifyEmails` |
-| [Google Maps No-Website Leads](https://apify.com/deepmine/google-maps-no-website-leads/input-schema) | Find businesses without a listed website | `searchStringsArray`, `locations`, `onlyWithPhone` |
+| [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper/input-schema) | Find businesses without a listed website | `searchStringsArray`, `locationQuery`, `website: "withoutWebsite"`, `onlyWithPhone` |
 | [Google Maps Place Details Scraper](https://apify.com/deepmine/google-maps-place-details-scraper/input-schema) | Look up known places and request extra place details | `placeIds`, `startUrls`, `maxReviews`, `maxImages` |
-| [Google Maps Instagram Leads](https://apify.com/deepmine/google-maps-instagram-leads/input-schema) | Find businesses with an Instagram profile | `searchStringsArray`, `locationQuery`, `onlyWithInstagram` |
+| [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper/input-schema) | Find businesses with an Instagram profile and its follower count | `searchStringsArray`, `locationQuery`, `enrichSocialProfiles` |
 | [Google Maps Photos Scraper](https://apify.com/deepmine/google-maps-photos-scraper/input-schema) | Export place photos and videos | `startUrls`, `maxPhotosPerPlace`, `photoCategories` |
 | [Google Reviews Scraper](https://apify.com/deepmine/google-reviews-scraper/input-schema) | Read Google reviews by publication date | `startUrls`, `reviewsStartDate`, `reviewsSort`, `personalData` |
 | [Google Maps Reviews Scraper](https://apify.com/deepmine/google-maps-reviews-scraper/input-schema) | Read reviews and owner replies with reply dates; date filters count posting or editing | `startUrls`, `reviewsStartDate`, `reviewsEndDate` |
-| [Google Maps Reviews by Keyword](https://apify.com/deepmine/google-maps-reviews-by-keyword/input-schema) | Search reviews for a specific phrase or topic | `keywords`, `keywordsWholeWords`, `maxReviewsScanned` |
-| [Google Maps Negative Reviews](https://apify.com/deepmine/google-maps-negative-reviews/input-schema) | Read reviews within a rating range | `reviewsMinStars`, `reviewsMaxStars`, `reviewsStartDate` |
+| [Google Maps Reviews Scraper](https://apify.com/deepmine/google-maps-reviews-scraper/input-schema) | Search reviews for a specific phrase or topic | `startUrls`, `reviewsFilterString` |
+| [Google Maps Reviews Scraper](https://apify.com/deepmine/google-maps-reviews-scraper/input-schema) | Read the lowest-rated reviews first | `startUrls`, `reviewsSort: "lowestRanking"`, `reviewsStartDate` |
 
 Google Maps Scraper includes website contacts in its per-place price. Google Maps Email Extractor includes syntax and mail-server checks when you enable them. See the [Places pricing comparison](migrations/from-compass-places.md#price-per-1000-places) and [Reviews pricing comparison](migrations/from-compass-reviews.md#price-per-1000-review-rows).
 
-The [Google Maps](https://apify.com/deepmine/google-maps/input-schema), [Google Maps Crawler](https://apify.com/deepmine/google-maps-crawler/input-schema), [Google Places API](https://apify.com/deepmine/google-places-api/input-schema), [Maps Scraper](https://apify.com/deepmine/maps-scraper/input-schema), and [Contact Details Scraper](https://apify.com/deepmine/google-maps-contact-details-scraper/input-schema) listings also use the general Maps input fields. Check the pricing of the listing you call.
+The [Google Maps Crawler](https://apify.com/deepmine/google-maps-crawler/input-schema), [Maps Scraper](https://apify.com/deepmine/maps-scraper/input-schema), and [Contact Details Scraper](https://apify.com/deepmine/google-maps-contact-details-scraper/input-schema) listings also use the general Maps input fields. Check the pricing of the listing you call.
 
 ## Switch from another Google Maps Actor
 
