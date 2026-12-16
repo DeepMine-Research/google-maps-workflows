@@ -1,0 +1,7 @@
+{
+  "searchStringsArray": [
+    "coffee shops"
+  ],
+  "locationQuery": "Austin, TX",
+  "maxCrawledPlacesPerSearch": 10
+}

@@ -1,0 +1,9 @@
+{
+  "searchStringsArray": [
+    "dentist"
+  ],
+  "locationQuery": "Chicago, IL",
+  "maxCrawledPlacesPerSearch": 50,
+  "scrapeContacts": true,
+  "onlyWithEmail": true
+}

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python3 -m unittest discover -s tests
+      - run: node --test tests/kit.test.mjs tests/templates.test.mjs tests/workflows.test.mjs
+      - run: node scripts/build-workflows.mjs --check
+      - name: Example scripts compile
+        run: |
+          python3 -m py_compile examples/langchain_reviews.py examples/maps_quickstart.py
+          node --check examples/maps-quickstart.mjs
+      - name: README quickstart and input presets
+        run: python3 .github/check_examples.py

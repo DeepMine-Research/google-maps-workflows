@@ -1,0 +1,9 @@
+{
+  "searchStringsArray": [
+    "italian restaurant"
+  ],
+  "locationQuery": "Boston, MA",
+  "maxCrawledPlacesPerSearch": 10,
+  "maxReviews": 15,
+  "reviewsSort": "newest"
+}
