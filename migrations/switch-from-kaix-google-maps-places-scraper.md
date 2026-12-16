@@ -109,14 +109,14 @@ Published Apify Store prices on December 11, 2026, in USD per 1,000 places. Free
 | | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
 | Kaix place row | $0.08 | $0.08 | $0.06 | $0.06 |
-| DeepMine Google Maps Scraper | $0.09 | $0.07 | $0.06 | $0.05 |
+| DeepMine Google Maps Scraper | $0.07 | $0.07 | $0.06 | $0.05 |
 
 **For place rows alone, the prices are close.** Kaix is $0.01 lower on Free, both cost $0.06 on Scale, and DeepMine is $0.01 lower on Starter and Business. The comparison changes when you also need reviews. Kaix Places returns up to 5 featured reviews per place, or 8 with `includeRichFields`, with no sort order or date filter. For 10 sorted or recent reviews per place, [Kaix Google Maps Reviews Scraper](https://apify.com/kaix/google-maps-reviews-scraper) charges $0.04 per 1,000 reviews on every plan:
 
 | 10 reviews per place | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
 | Kaix place row + 10 reviews from the second Actor | $0.48 | $0.48 | $0.46 | $0.46 |
-| **DeepMine Google Maps Scraper, reviews in the row** | **$0.09** | **$0.07** | **$0.06** | **$0.05** |
+| **DeepMine Google Maps Scraper, reviews in the row** | **$0.07** | **$0.07** | **$0.06** | **$0.05** |
 | Kaix total as a multiple of DeepMine | 5.3x | 6.9x | 7.7x | 9.2x |
 
 Kaix also charges $0.01 per 1,000 photos and $0.00005 per GB of run memory, at least 1 GB, at each start of each Actor. DeepMine includes photos and has no start fee.

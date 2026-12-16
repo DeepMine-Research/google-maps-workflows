@@ -153,7 +153,7 @@ Published Apify Store prices on December 11, 2026, in USD per 1,000 places. Free
 | Google Maps with Contact Details, place | $5.00 | $4.00 | $3.00 | $2.10 |
 | Company contacts add-on | $2.50 | $2.00 | $1.50 | $1.00 |
 | **Place + company contacts** | **$7.50** | **$6.00** | **$4.50** | **$3.10** |
-| **DeepMine Google Maps Scraper, contacts included** | **$0.09** | **$0.07** | **$0.06** | **$0.05** |
+| **DeepMine Google Maps Scraper, contacts included** | **$0.07** | **$0.07** | **$0.06** | **$0.05** |
 | Place + contacts as a multiple of DeepMine | 83.3x | 85.7x | 75.0x | 62.0x |
 
 The Actor you are leaving also charges $1.50, $1.00, $0.75, and $0.53 per 1,000 places for each filter you use, and $0.00005 per GB of run memory at each start, at least 1 GB. It bills business leads per lead, email verification per decisive check, and social profile enrichment per enriched profile. Per 1,000 on Free, Starter, Scale, and Business: leads cost $100, $7.50, $6.50, and $5.50; checks cost $100, $4, $3, and $2; profiles cost $100, $10, $9, and $7.50. DeepMine filters cost nothing extra and there is no start fee. For mail-server checks, [Google Maps Email Extractor](https://apify.com/deepmine/google-maps-email-extractor) costs $0.49, $0.45, $0.39, and $0.35 per 1,000 places on the same four plans, checks included.

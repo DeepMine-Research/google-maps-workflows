@@ -113,7 +113,7 @@ Published Apify Store prices on December 11, 2026, in USD per 1,000 places. Free
 | ScraperLink place row | $0.50 | $0.45 | $0.40 | $0.25 |
 | ScraperLink detail charge for popular times or place details | $0.25 | $0.25 | $0.25 | $0.25 |
 | **ScraperLink place with popular times** | **$0.75** | **$0.70** | **$0.65** | **$0.50** |
-| **DeepMine Google Maps Scraper, all included** | **$0.09** | **$0.07** | **$0.06** | **$0.05** |
+| **DeepMine Google Maps Scraper, all included** | **$0.07** | **$0.07** | **$0.06** | **$0.05** |
 | ScraperLink total as a multiple of DeepMine | 8.3x | 10.0x | 10.8x | 10.0x |
 
 ScraperLink also charges $0.25 per 1,000 reviews, so 10 reviews per place add $2.50 per 1,000 places, and $0.00005 per GB of run memory at each start. DeepMine includes reviews in the place price and has no start fee. For plain place rows without popular times, ScraperLink costs 5.0x to 6.7x the DeepMine price.

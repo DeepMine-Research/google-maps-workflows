@@ -144,7 +144,7 @@ Published Apify Store prices on December 11, 2026, in USD per 1,000 reviews. Fre
 | | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
 | Compass Google Maps Reviews Scraper | $0.60 | $0.45 | $0.40 | $0.30 |
-| **DeepMine Google Maps Reviews Scraper** | **$0.039** | **$0.035** | **$0.030** | **$0.025** |
+| **DeepMine Google Maps Reviews Scraper** | **$0.035** | **$0.035** | **$0.030** | **$0.025** |
 | Compass as a multiple of DeepMine | 15.4x | 12.9x | 13.3x | 12.0x |
 
 Compass also charges $0.00005 per GB of run memory, at least 1 GB, at each start. DeepMine has no start fee. Runs on Apify's Free plan can return a limited preview of reviews; the run's status message says when that happens. See current rates on the [Compass pricing page](https://apify.com/compass/Google-Maps-Reviews-Scraper/pricing) and [DeepMine pricing page](https://apify.com/deepmine/google-maps-reviews-scraper/pricing).

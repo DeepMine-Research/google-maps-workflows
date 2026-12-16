@@ -23,12 +23,12 @@ Each config selects the same five tools: the four Actors below and `get-dataset-
 
 | Tool | Use it for | Key input fields | USD per 1,000 rows (Free plan) |
 | --- | --- | --- | ---: |
-| `deepmine/google-maps-scraper` | Find places by search and area, or look up known places. One row per place with address, phone, rating, hours, popular times, and website emails and social profiles. | `searchStringsArray`, `locationQuery`, `maxCrawledPlacesPerSearch`, `startUrls`, `placeIds`, `scrapeContacts` | $0.09 |
-| `deepmine/google-maps-reviews-scraper` | Read a place's reviews. One row per review with stars, text, date, owner reply, and reply date. | `startUrls`, `placeIds`, `maxReviews`, `reviewsSort`, `reviewsStartDate`, `personalData` | $0.039 |
+| `deepmine/google-maps-scraper` | Find places by search and area, or look up known places. One row per place with address, phone, rating, hours, popular times, and website emails and social profiles. | `searchStringsArray`, `locationQuery`, `maxCrawledPlacesPerSearch`, `startUrls`, `placeIds`, `scrapeContacts` | $0.07 |
+| `deepmine/google-maps-reviews-scraper` | Read a place's reviews. One row per review with stars, text, date, owner reply, and reply date. | `startUrls`, `placeIds`, `maxReviews`, `reviewsSort`, `reviewsStartDate`, `personalData` | $0.035 |
 | `deepmine/google-maps-email-extractor` | Build a contact list. Place rows with website emails, each checked for syntax and mail servers. | `searchStringsArray`, `locationQuery`, `maxCrawledPlacesPerSearch`, `verifyEmails` | $0.49 |
-| `deepmine/google-maps-photos-scraper` | Collect a place's photos and videos. One row per photo with image link, size, upload date, and category. | `startUrls`, `placeIds`, `maxPhotosPerPlace`, `photoCategories`, `imageSize` | $0.14 |
+| `deepmine/google-maps-photos-scraper` | Collect a place's photos and videos. One row per photo with image link, size, upload date, and category. | `startUrls`, `placeIds`, `maxPhotosPerPlace`, `photoCategories`, `imageSize` | $0.12 |
 
-Each Actor charges per row in its dataset and has no start fee, so the row caps in the input bound the spend: one search term capped at 20 places costs at most $0.0018 on Free. Prices were checked December 11, 2026; each Actor's Store page lists all plans.
+Each Actor charges per row in its dataset and has no start fee, so the row caps in the input bound the spend: one search term capped at 20 places costs at most $0.0014 on Free. Prices were checked December 15, 2026; each Actor's Store page lists all plans.
 
 ## Rules for the agent
 
