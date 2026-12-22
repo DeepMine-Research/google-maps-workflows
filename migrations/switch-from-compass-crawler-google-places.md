@@ -165,7 +165,7 @@ These Compass fields are not read, or work differently here. An input that sets 
 
 ## Cost per 1,000 places
 
-Published Apify Store prices on December 11, 2026, in USD per 1,000 places. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
+Published Apify Store prices on December 21, 2026, in USD per 1,000 places. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
 
 | | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
@@ -174,9 +174,9 @@ Published Apify Store prices on December 11, 2026, in USD per 1,000 places. Free
 | Compass add-on for each filter you use | $1.00 | $1.00 | $0.75 | $0.525 |
 | **Compass place + contacts + one filter** | **$7.00** | **$6.00** | **$4.25** | **$3.075** |
 | **DeepMine Google Maps Scraper, all included** | **$0.07** | **$0.07** | **$0.06** | **$0.05** |
-| Compass total as a multiple of DeepMine | 77.8x | 85.7x | 70.8x | 61.5x |
+| Compass total as a multiple of DeepMine | 100.0x | 85.7x | 70.8x | 61.5x |
 
-Compass also charges $0.50 per 1,000 reviews and per 1,000 images on Free and Starter, so 10 reviews per place add $5.00 per 1,000 places there. DeepMine includes them in the place price. Compass charges $0.00005 per GB of run memory at each start, at least 1 GB, so $0.0002 at its default 4 GB; DeepMine has no start fee. Compass also requires a maximum charge per run (`maxTotalChargeUsd`) of at least $0.50; that is a spending cap, not a fee. Compass bills business leads per lead, email verification per decisive check, and social profile enrichment per enriched profile. Per 1,000 on Free, Starter, Scale, and Business: leads cost $100, $5, $5, and $4; checks cost $100, $4, $3, and $2; profiles cost $100, $8, $7, and $6. DeepMine does not sell database leads; for mail-server checks in the input form, [Google Maps Email Extractor](https://apify.com/deepmine/google-maps-email-extractor) costs $0.49, $0.45, $0.39, and $0.35 per 1,000 places on the same four plans, checks included.
+Compass also charges $0.50 per 1,000 reviews and per 1,000 images on Free and Starter, so 10 reviews per place add $5.00 per 1,000 places there. DeepMine includes them in the place price. Compass charges $0.00005 per GB of run memory at each start, at least 1 GB, so $0.0002 at its default 4 GB; DeepMine has no start fee. Compass also requires a maximum charge per run (`maxTotalChargeUsd`) of at least $0.50; that is a spending cap, not a fee. Compass bills business leads per lead, email verification per decisive check, and social profile enrichment per enriched profile. Per 1,000 on Free, Starter, Scale, and Business: leads cost $100, $5, $5, and $4; checks cost $100, $4, $3, and $2; profiles cost $100, $8, $7, and $6. DeepMine does not sell database leads; for mail-server checks in the input form, [Google Maps Email Extractor](https://apify.com/deepmine/google-maps-email-extractor) costs $0.35, $0.35, $0.29, and $0.19 per 1,000 places on the same four plans, checks included.
 
 Runs on Apify's Free plan can return a limited preview of places; the run's status message says when that happens. See current rates on the [Compass pricing page](https://apify.com/compass/crawler-google-places/pricing) and [DeepMine pricing page](https://apify.com/deepmine/google-maps-scraper/pricing).
 

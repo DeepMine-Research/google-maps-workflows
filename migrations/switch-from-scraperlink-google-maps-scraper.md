@@ -106,7 +106,7 @@ Set `"scrapeContacts": true` to add website emails, phones, and social profiles 
 
 ## Cost per 1,000 places
 
-Published Apify Store prices on December 11, 2026, in USD per 1,000 places. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
+Published Apify Store prices on December 21, 2026, in USD per 1,000 places. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
 
 | | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
@@ -114,9 +114,9 @@ Published Apify Store prices on December 11, 2026, in USD per 1,000 places. Free
 | ScraperLink detail charge for popular times or place details | $0.25 | $0.25 | $0.25 | $0.25 |
 | **ScraperLink place with popular times** | **$0.75** | **$0.70** | **$0.65** | **$0.50** |
 | **DeepMine Google Maps Scraper, all included** | **$0.07** | **$0.07** | **$0.06** | **$0.05** |
-| ScraperLink total as a multiple of DeepMine | 8.3x | 10.0x | 10.8x | 10.0x |
+| ScraperLink total as a multiple of DeepMine | 10.7x | 10.0x | 10.8x | 10.0x |
 
-ScraperLink also charges $0.25 per 1,000 reviews, so 10 reviews per place add $2.50 per 1,000 places, and $0.00005 per GB of run memory at each start. DeepMine includes reviews in the place price and has no start fee. For plain place rows without popular times, ScraperLink costs 5.0x to 6.7x the DeepMine price.
+ScraperLink also charges $0.25 per 1,000 reviews, so 10 reviews per place add $2.50 per 1,000 places, and $0.00005 per GB of run memory at each start. DeepMine includes reviews in the place price and has no start fee. For plain place rows without popular times, ScraperLink costs 5.0x to 7.1x the DeepMine price.
 
 Runs on Apify's Free plan can return a limited preview of places; the run's status message says when that happens. See current rates on the [ScraperLink pricing page](https://apify.com/scraperlink/google-maps-scraper/pricing) and [DeepMine pricing page](https://apify.com/deepmine/google-maps-scraper/pricing).
 
