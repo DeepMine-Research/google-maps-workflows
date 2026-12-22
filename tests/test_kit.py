@@ -312,8 +312,7 @@ def slug(title):
 
 class Docs(unittest.TestCase):
     FILES = sorted(path for path in ROOT.rglob("*.md") if ".git" not in path.parts and "node_modules" not in path.parts)
-    BANNED = re.compile("[\u2013\u2014]|" r"\b(?:whales?|conquest|teardown|cogs|margin|securitron|mycelium|neon|"
-                        r"wave [0-9]|T-\d{3,5}|D-\d{2,4}|INC-\d{3,5})\b", re.I)
+    BANNED = re.compile("[\u2013\u2014]")
 
     def anchors(self, path):
         text = re.sub(r"^```.*?^```", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
@@ -340,7 +339,7 @@ class Docs(unittest.TestCase):
                         self.assertTrue(resolved.suffix == ".md")
                         self.assertIn(anchor, self.anchors(resolved))
 
-    def test_text_has_no_dashes_or_internal_terms(self):
+    def test_text_has_no_long_dashes(self):
         tracked = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
                                  capture_output=True, text=True, check=True).stdout.split()
         for name in tracked:

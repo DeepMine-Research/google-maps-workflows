@@ -72,7 +72,9 @@ run = client.actor("deepmine/google-maps-reviews-scraper").call(
     run_input=run_input,
     max_total_charge_usd=Decimal("0.10"),
 )
-for row in client.dataset(run.default_dataset_id).iterate_items():
+if not isinstance(run, dict):  # apify-client 3 returns an object
+    run = {"defaultDatasetId": run.default_dataset_id}
+for row in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(row["stars"], row.get("responseFromOwnerDate"), row.get("reviewUrl"))
 ```
 

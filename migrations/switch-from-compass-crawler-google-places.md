@@ -80,7 +80,9 @@ run = client.actor("deepmine/google-maps-scraper").call(
     run_input=run_input,
     max_total_charge_usd=Decimal("0.10"),
 )
-for row in client.dataset(run.default_dataset_id).iterate_items():
+if not isinstance(run, dict):  # apify-client 3 returns an object
+    run = {"defaultDatasetId": run.default_dataset_id}
+for row in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(row["title"], row.get("emails"), row["url"])
 ```
 
@@ -146,7 +148,7 @@ These Compass fields are not read, or work differently here. An input that sets 
 | Compass field | What to do |
 | --- | --- |
 | `scrapePlaceDetailPage` | On unless the input sends `false`. See [Check before you switch](#check-before-you-switch). |
-| `scrapeSocialMediaProfiles` | Off by default. Any platform set to `true` turns on the website scan and adds `socialProfiles`: public follower counts and bios for the first Instagram, Facebook, TikTok, YouTube, and LinkedIn link found. `twitters` is not read. Profiles behind a login keep their link and handle with no counts. Included in the place price. |
+| `scrapeSocialMediaProfiles` | Off by default. Any platform set to `true` turns on the website scan and adds `socialProfiles`: public follower counts and bios for the first Instagram, Facebook, TikTok, YouTube, and LinkedIn link found. Other platforms are not read. Profiles behind a login keep their link and handle with no counts. Included in the place price. |
 | `allPlacesNoSearchAction` | Either Compass value, `all_places_no_search_ocr` or `all_places_no_search_mouse`, sweeps the area when the input has no search term, category word, link, or place ID. See [Check before you switch](#check-before-you-switch). |
 | `scrapeTableReservationProvider`, `scrapeOrderOnline` | Nothing. Reservation, order, and menu links are already in each row when Google shows them. |
 | `verifyLeadsEnrichmentEmails` | Read as `verifyEmails`: each website email gets a syntax and mail-server check in `emailChecks`, included in the place price. No mail is sent. [`deepmine/google-maps-email-extractor`](https://apify.com/deepmine/google-maps-email-extractor) offers `"verifyEmails": true` in its input form. |

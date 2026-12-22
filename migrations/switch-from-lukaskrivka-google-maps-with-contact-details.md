@@ -72,7 +72,9 @@ run = client.actor("deepmine/google-maps-scraper").call(
     run_input=run_input,
     max_total_charge_usd=Decimal("0.10"),
 )
-for row in client.dataset(run.default_dataset_id).iterate_items():
+if not isinstance(run, dict):  # apify-client 3 returns an object
+    run = {"defaultDatasetId": run.default_dataset_id}
+for row in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(row["title"], row.get("emails"), row.get("phones"), row.get("linkedIns"))
 ```
 
@@ -122,7 +124,7 @@ These fields keep their name, type, and allowed values:
 | `startUrls` | Google Maps links. |
 | `categoryFilterWords`, `searchMatching`, `placeMinimumStars`, `website`, `skipClosedPlaces` | Filters. They cost nothing extra. |
 
-Website contacts come in the same row as the place: `emails`, `phones`, `linkedIns`, `facebooks`, `instagrams`, `twitters`, `youtubes`, `tiktoks`, and `contactPageUrl`. They are on by default.
+Website contacts come in the same row as the place: `emails`, `phones`, `linkedIns`, `facebooks`, `instagrams`, `youtubes`, `tiktoks`, and `contactPageUrl`. They are on by default.
 
 ## Fields that work differently or are ignored
 
@@ -131,7 +133,7 @@ These fields are not read, or work differently here. An input that sets them sti
 | Field | What to do |
 | --- | --- |
 | `scrapePlaceDetailPage` | On unless the input sends `false`. See [Check before you switch](#check-before-you-switch). |
-| `scrapeSocialMediaProfiles` | Off by default. Any platform set to `true` adds `socialProfiles`: public follower counts and bios for the first Instagram, Facebook, TikTok, YouTube, and LinkedIn link found. `twitters` is not read. Profiles behind a login keep their link and handle with no counts. Included in the place price. |
+| `scrapeSocialMediaProfiles` | Off by default. Any platform set to `true` adds `socialProfiles`: public follower counts and bios for the first Instagram, Facebook, TikTok, YouTube, and LinkedIn link found. Other platforms are not read. Profiles behind a login keep their link and handle with no counts. Included in the place price. |
 | `scrapeTableReservationProvider`, `scrapeOrderOnline` | Nothing. Reservation, order, and menu links are already in each row when Google shows them. |
 | `verifyLeadsEnrichmentEmails` | Read as `verifyEmails`: each website email gets a syntax and mail-server check in `emailChecks`, included in the place price. No mail is sent. [`deepmine/google-maps-email-extractor`](https://apify.com/deepmine/google-maps-email-extractor) offers `"verifyEmails": true` in its input form. |
 | `maximumLeadsEnrichmentRecords`, `leadsEnrichmentDepartments` | No records from a business database. `leads` lists the people the business website names, with a role and an email or LinkedIn link when the site shows one, in the place price. |

@@ -26,7 +26,7 @@ Each snippet runs [Google Maps Scraper](https://apify.com/deepmine/google-maps-s
 
 Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
 
-**Python** (`pip install "apify-client>=3"`)
+**Python** (`pip install "apify-client>=2.5"`)
 
 ```python
 import os
@@ -43,7 +43,9 @@ run = client.actor("tCSAxbHnQ5BBxJOFK").call(  # Google Maps Scraper
     },
     max_total_charge_usd=Decimal("0.05"),
 )
-for item in client.dataset(run.default_dataset_id).iterate_items():
+if not isinstance(run, dict):  # apify-client 3 returns an object
+    run = {"defaultDatasetId": run.default_dataset_id}
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
