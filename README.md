@@ -1,5 +1,41 @@
 # Google Maps Workflows
 
+## Switch from Compass in 10 seconds
+
+**From $0.05/1K places, all-in, $0 start, no login. 30x cheaper than the most used Google Maps scraper on Apify.** Across the five jobs below the gap is 6x to 30x. For the first row, change one Actor ID and keep your input:
+
+```diff
+- run = client.actor("compass/crawler-google-places").call(run_input=run_input)
++ run = client.actor("deepmine/google-maps-scraper").call(run_input=run_input)
+```
+
+<!-- price-sync: ignore -->
+| Job | You use today | Preternix Actor | Starter | Business | Cheaper |
+| --- | --- | --- | ---: | ---: | ---: |
+| Google Maps places | `compass/crawler-google-places` | [`deepmine/google-maps-scraper`](https://apify.com/deepmine/google-maps-scraper) | $3.00 to **$0.07** | $1.50 to **$0.05** | **30x** |
+| Google Maps reviews | `compass/Google-Maps-Reviews-Scraper` | [`deepmine/google-maps-reviews-scraper`](https://apify.com/deepmine/google-maps-reviews-scraper) | $0.45 to **$0.035** | $0.30 to **$0.025** | **12x** |
+| Places with checked emails | `lukaskrivka/google-maps-with-contact-details` | [`deepmine/google-maps-email-extractor`](https://apify.com/deepmine/google-maps-email-extractor) | $4.00 to **$0.35** | $2.10 to **$0.19** | **10x** |
+| Place photos | `solidcode/google-maps-photos-scraper` | [`deepmine/google-maps-photos-scraper`](https://apify.com/deepmine/google-maps-photos-scraper) | $1.80 to **$0.12** | $1.40 to **$0.09** | **15x** |
+| Known places by ID | `beatanalytics/google-maps-place-details-scraper` | [`deepmine/google-maps-place-details-scraper`](https://apify.com/deepmine/google-maps-place-details-scraper) | $2.00 to **$0.22** | $1.50 to **$0.22** | **6x** |
+
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out.
+
+**Input mapping, first row:** `searchStringsArray`, `locationQuery`, `maxCrawledPlacesPerSearch`, `startUrls`, `placeIds` and `maxReviews` keep their names. Website emails, phones, social links and every filter are in the price. Not offered: named employee leads and AI competitor analysis.
+
+What you pay on each plan, with a $0 start fee:
+
+| Preternix price per 1,000 | Free | Starter | Scale | Business |
+| --- | ---: | ---: | ---: | ---: |
+| `deepmine/google-maps-scraper` (places) | $0.07 | $0.07 | $0.06 | $0.05 |
+| `deepmine/google-maps-reviews-scraper` (reviews) | $0.035 | $0.035 | $0.03 | $0.025 |
+| `deepmine/google-maps-email-extractor` (places) | $0.35 | $0.35 | $0.29 | $0.19 |
+| `deepmine/google-maps-photos-scraper` (photos and videos) | $0.12 | $0.12 | $0.10 | $0.09 |
+| `deepmine/google-maps-place-details-scraper` (places) | $0.22 | $0.22 | $0.22 | $0.22 |
+
+You need an Apify account and token to run the Actors. The other rows can use different field names, so check the [input guides](migrations/README.md) before you switch them.
+
+**Ready to import:** [n8n](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/n8n/google-maps.json), [Make](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/make/google-maps.json) and [MCP](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/mcp/google-maps.json) files for this job, the [switch guide](https://preternix.com/switch/google-maps/) on [preternix.com](https://preternix.com), or [all templates](https://preternix.com/templates/).
+
 Find local businesses, build B2B lead lists with checked emails, track competitors and popular times, and monitor reviews and owner replies. This MIT-licensed kit includes switch guides from other Google Maps Actors, Apify quickstarts in Python and Node.js, n8n imports, MCP configs for AI agents, and offline input converters.
 
 - [Choose an Actor](#choose-an-actor)
@@ -8,15 +44,6 @@ Find local businesses, build B2B lead lists with checked emails, track competito
 - [Import an n8n workflow](#import-an-n8n-workflow)
 - [Connect an AI assistant with MCP](#connect-an-ai-assistant-with-mcp)
 - [Keep review citations in LangChain](#keep-review-citations-in-langchain)
-
-**All-in prices, checked December 15, 2026** (USD per 1,000 results, no start fees):
-
-| Actor | Use it for | Free | Business |
-| --- | --- | ---: | ---: |
-| [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper) | Places with emails, phones and social links | $0.07 | $0.05 |
-| [Google Maps Reviews Scraper](https://apify.com/deepmine/google-maps-reviews-scraper) | Reviews with owner replies and photos | $0.035 | $0.025 |
-
-For comparison, `compass/crawler-google-places` lists $4.00 on Free and $1.50 on Business per 1,000 places, and `compass/Google-Maps-Reviews-Scraper` lists $0.60 and $0.30 per 1,000 reviews.
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
