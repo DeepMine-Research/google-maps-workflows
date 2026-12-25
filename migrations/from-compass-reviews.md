@@ -46,7 +46,7 @@ Keep the same `startUrls` objects or `placeIds`. Keep explicit `maxReviews` and 
 
 ## Price per 1,000 review rows
 
-USD on December 21, 2026. See [Compass pricing](https://apify.com/compass/Google-Maps-Reviews-Scraper/pricing) and [DeepMine pricing](https://apify.com/deepmine/google-reviews-scraper/pricing).
+USD on December 24, 2026. See [Compass pricing](https://apify.com/compass/Google-Maps-Reviews-Scraper/pricing) and [DeepMine pricing](https://apify.com/deepmine/google-reviews-scraper/pricing).
 
 | Actor | Free | Bronze | Silver | Gold | Start, per GB of memory (1 GB minimum) |
 | --- | ---: | ---: | ---: | ---: | ---: |

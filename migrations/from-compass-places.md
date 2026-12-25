@@ -45,7 +45,7 @@ Run `python3 migrations/convert_input.py places migrations/examples/compass-plac
 
 ## Price per 1,000 places
 
-USD on December 21, 2026. See [Compass pricing](https://apify.com/compass/crawler-google-places/pricing) and [DeepMine pricing](https://apify.com/deepmine/google-maps-scraper/pricing) for current rates.
+USD on December 24, 2026. See [Compass pricing](https://apify.com/compass/crawler-google-places/pricing) and [DeepMine pricing](https://apify.com/deepmine/google-maps-scraper/pricing) for current rates.
 
 | Actor and options | Free | Bronze | Silver | Gold |
 | --- | ---: | ---: | ---: | ---: |

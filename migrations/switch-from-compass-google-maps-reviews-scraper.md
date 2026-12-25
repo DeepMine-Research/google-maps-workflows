@@ -141,7 +141,7 @@ The [review reply monitor template](../README.md#review-and-owner-reply-monitor)
 
 ## Cost per 1,000 reviews
 
-Published Apify Store prices on December 21, 2026, in USD per 1,000 reviews. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
+Published Apify Store prices on December 24, 2026, in USD per 1,000 reviews. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
 
 | | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |

@@ -104,7 +104,7 @@ To get reviews in each place row, add `"maxReviews": 10` and `"reviewsSort": "ne
 
 ## Cost per 1,000 places
 
-Published Apify Store prices on December 21, 2026, in USD per 1,000 places. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
+Published Apify Store prices on December 24, 2026, in USD per 1,000 places. Free, Starter, Scale, and Business are Apify plans; the Store lists them as Free, Bronze, Silver, and Gold.
 
 | | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
